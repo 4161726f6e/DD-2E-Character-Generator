@@ -4,12 +4,45 @@ public struct CharacterRequest: Sendable, Hashable {
     public var level: Int
     public var race: String?
     public var className: String?
+    /// Parts of the character to keep while the rest is rolled.
+    public var locks: CharacterLocks
 
-    public init(seed: UInt64, level: Int = 1, race: String? = nil, className: String? = nil) {
+    public init(seed: UInt64, level: Int = 1, race: String? = nil, className: String? = nil,
+                locks: CharacterLocks = CharacterLocks()) {
         self.seed = seed
         self.level = level
         self.race = race
         self.className = className
+        self.locks = locks
+    }
+}
+
+/// Field locks, the same as the `locks` argument of rules_engine.generate_character.
+/// A locked score is the score as rolled, before racial adjustments. Locked fields
+/// still use up their dice, so a lock never changes how the rest is rolled.
+public struct CharacterLocks: Sendable, Hashable, Encodable {
+    public var abilities: [Ability: Int]
+    public var gender: String?
+    public var name: String?
+
+    public init(abilities: [Ability: Int] = [:], gender: String? = nil, name: String? = nil) {
+        self.abilities = abilities
+        self.gender = gender
+        self.name = name
+    }
+
+    public var isEmpty: Bool { abilities.isEmpty && gender == nil && name == nil }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: DynamicKey.self)
+        if !abilities.isEmpty {
+            var a = c.nestedContainer(keyedBy: DynamicKey.self, forKey: DynamicKey("abilities"))
+            for ability in Ability.allCases {
+                if let v = abilities[ability] { try a.encode(v, forKey: DynamicKey(ability.rawValue)) }
+            }
+        }
+        try c.encodeIfPresent(gender, forKey: DynamicKey("gender"))
+        try c.encodeIfPresent(name, forKey: DynamicKey("name"))
     }
 }
 
@@ -142,6 +175,8 @@ public struct Character: Sendable, Hashable, Encodable {
     public var schema: Int
     public var seed: UInt64
     public var requestedLevel: Int
+    /// The locks the character was rolled with (empty for most characters).
+    public var locks: CharacterLocks = CharacterLocks()
     public var name: String
     public var gender: String
     public var race: String
@@ -199,7 +234,9 @@ public struct Character: Sendable, Hashable, Encodable {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(schema, forKey: .schema)
         try c.encode(seed, forKey: .seed)
-        try c.encode(["level": requestedLevel], forKey: .request)
+        var request = c.nestedContainer(keyedBy: DynamicKey.self, forKey: .request)
+        try request.encode(requestedLevel, forKey: DynamicKey("level"))
+        if !locks.isEmpty { try request.encode(locks, forKey: DynamicKey("locks")) }
         try c.encode(name, forKey: .name)
         try c.encode(gender, forKey: .gender)
         try c.encode(race, forKey: .race)

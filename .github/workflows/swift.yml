@@ -21,3 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: swift test
       - run: xcodebuild build -scheme RulesEngine -destination 'generic/platform=iOS' -quiet
+      - name: Build the iPhone app
+        run: >
+          xcodebuild build -project ios/PartyRoller.xcodeproj -scheme PartyRoller
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet

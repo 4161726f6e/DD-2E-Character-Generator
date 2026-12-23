@@ -1,3 +1,5 @@
+import Foundation
+
 /// Why a character could not be rolled. Messages match rules_engine.py.
 public enum RulesError: Error, Equatable, Sendable, CustomStringConvertible {
     /// The request asks for something the rules do not allow.
@@ -27,13 +29,18 @@ public struct RulesEngine: Sendable {
     public func generateCharacter(_ request: CharacterRequest, maxTries: Int = 100_000) throws -> Character {
         let level = request.level
         guard (1...20).contains(level) else { throw RulesError.invalidRequest("Character level can only be 1-20") }
+        let locks = try checkLocks(request.locks)
         var rng = Dice(seed: request.seed)
         var (rolled, raceName, scores, className) = try chooseRaceAndClass(&rng, race: request.race,
-                                                                          className: request.className, maxTries: maxTries)
+                                                                          className: request.className, maxTries: maxTries,
+                                                                          lockedScores: locks.abilities)
         scores.STR = min(scores.STR, 18)
         let exceptional = try exceptionalStrength(&rng, className: className, race: raceName, strength: scores.STR)
-        let gender = rng.choice(["Male", "Female"])
-        let name = rng.choice(rules.names.list(for: gender))
+        // Gender and name dice are drawn even when locked, as with scores.
+        let rolledGender = rng.choice(["Male", "Female"])
+        let gender = locks.gender ?? rolledGender
+        let rolledName = rng.choice(rules.names.list(for: gender))
+        let name = locks.name ?? rolledName
         let race = try self.race(raceName)
         let height = race.height.base(for: gender) + (try rng.roll(race.height.dice))
         let weight = race.weight.base(for: gender) + (try rng.roll(race.weight.dice))
@@ -50,7 +57,7 @@ public struct RulesEngine: Sendable {
         let (saves, poisonBonus) = try savingThrows(levels, race: raceName, con: scores.CON)
         let features = try classFeatures(&rng, className: className, levels: levels, race: raceName, scores: scores, armor: armor)
         return Character(
-            schema: Self.schemaVersion, seed: request.seed, requestedLevel: level, name: name, gender: gender,
+            schema: Self.schemaVersion, seed: request.seed, requestedLevel: level, locks: locks, name: name, gender: gender,
             race: raceName, className: className, classLevels: levels, alignment: alignment,
             heightInches: height, weightPounds: weight, age: age, rolledAbilities: rolled, abilities: scores,
             exceptionalStrength: exceptional, abilityModifiers: mods, hitPoints: hp, thac0: try thac0(levels),
@@ -101,11 +108,40 @@ public struct RulesEngine: Sendable {
 
     // MARK: Ability scores, race and class
 
+    /// Checks the locks and returns them in the shape the character records
+    /// (a name trimmed). Messages match rules_engine.check_locks.
+    func checkLocks(_ locks: CharacterLocks) throws -> CharacterLocks {
+        var out = locks
+        for a in Ability.allCases {
+            if let v = locks.abilities[a], !(3...18).contains(v) {
+                throw RulesError.invalidRequest("Locked \(a.rawValue) must be 3 to 18.")
+            }
+        }
+        if !locks.abilities.isEmpty {
+            let free = Ability.allCases.count - locks.abilities.count
+            let best = locks.abilities.values.reduce(0, +) + 18 * free
+            if Double(best) / 6 < rules.abilities.rerollIfAverageBelow {
+                throw RulesError.invalidRequest("Locked scores are too low to reach the minimum average.")
+            }
+        }
+        if let g = locks.gender, g != "Male" && g != "Female" {
+            throw RulesError.invalidRequest("Locked gender must be Male or Female.")
+        }
+        if let n = locks.name {
+            let trimmed = n.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.isEmpty { throw RulesError.invalidRequest("Locked name can't be empty.") }
+            out.name = trimmed
+        }
+        return out
+    }
+
     /// 3d6 in order; the whole set is re-rolled while the average is below the floor.
-    func rollAbilities(_ rng: inout Dice) throws -> AbilityScores {
+    /// Locked scores replace their rolls, but their dice are still drawn.
+    func rollAbilities(_ rng: inout Dice, locked: [Ability: Int] = [:]) throws -> AbilityScores {
         while true {
             var s = AbilityScores(STR: 0, DEX: 0, CON: 0, INT: 0, WIS: 0, CHA: 0)
             for a in Ability.allCases { s[a] = try rng.roll("3d6") }
+            for (a, v) in locked { s[a] = v }
             if Double(s.total) / 6 >= rules.abilities.rerollIfAverageBelow { return s }
         }
     }
@@ -171,7 +207,7 @@ public struct RulesEngine: Sendable {
     }
 
     func chooseRaceAndClass(_ rng: inout Dice, race raceRequest: String?, className classRequest: String?,
-                            maxTries: Int) throws -> (AbilityScores, String, AbilityScores, String) {
+                            maxTries: Int, lockedScores: [Ability: Int] = [:]) throws -> (AbilityScores, String, AbilityScores, String) {
         let races = rules.races.races
         if let r = raceRequest, races[r] == nil { throw RulesError.invalidRequest("Race \(r) is not a valid option.") }
         if let c = classRequest, rules.combinations[c] == nil { throw RulesError.invalidRequest("Class \(c) is not a valid option.") }
@@ -182,7 +218,7 @@ public struct RulesEngine: Sendable {
             throw RulesError.invalidRequest("Class \(c) is not available to any race.")
         }
         for _ in 0..<maxTries {
-            let rolled = try rollAbilities(&rng)
+            let rolled = try rollAbilities(&rng, locked: lockedScores)
             let options = try allowedRaces(rolled)
             let race: String
             if let r = raceRequest {
