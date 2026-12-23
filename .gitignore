@@ -133,3 +133,8 @@ dmypy.json
 # Swift Package Manager
 .build/
 .swiftpm/
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/

@@ -25,6 +25,8 @@ Tests: python -m pytest tests. tests/corpus/characters.json holds seeded charact
 
 Swift: the same rules run in a Swift package (Package.swift, sources in swift/), the core of a planned iPhone app. It reproduces every corpus character exactly; run swift test. See swift/README.md.
 
+iPhone app: ios/PartyRoller.xcodeproj (working name Party Roller) rolls a party of 1 to 8 characters and shows each one's full sheet, with field locks and re-rolls. Open it in Xcode 16 or later; see ios/README.md.
+
 Character names are randomly chosen from male_names.txt and female_names.txt. These can be edited to fit your campaign, just keep one name per line. Gender is randomly assigned (binary is assumed).
 
 Wizard and Priest spells are randomly chosen according to class restrictions from the files priest_spells.csv and wizard_spells.csv. These files list each spell's name and game statistics (level, school, sphere, range, components, duration, casting time, area of effect and saving throw); see the Player's Handbook for what each spell does. Spells named after Wizards of the Coast characters use generic names, following the 5th Edition System Reference Document (Tenser's Floating Disc is Floating Disk, Bigby's Clenched Fist is Clenched Fist).

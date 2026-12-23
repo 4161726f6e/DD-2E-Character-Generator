@@ -6,7 +6,8 @@ pure functions, no UI, no network.
 
 Given the same seed and request, the Swift and Python engines produce the same
 character, field for field. The tests prove it on the 97 characters in
-`tests/corpus/characters.json`, and `swift/cross_check.py` compares about 10,600 more.
+`tests/corpus/characters.json`, and `swift/cross_check.py` compares about 11,400 more,
+800 of them with field locks.
 
 ## Use it
 
@@ -33,6 +34,15 @@ A `Character` encodes (with `JSONEncoder`) to exactly the JSON that
 `rules_engine.generate_character` returns. Saving the request (seed, level, race,
 class) is enough to rebuild a character later.
 
+### Field locks
+
+`CharacterRequest(locks:)` keeps parts of a character while the rest is rolled: any
+of the six scores (as rolled, before the race's adjustment), the gender and the
+name. Python takes the same thing as `generate_character(..., locks={'abilities':
+{'STR': 17}, 'gender': 'Female', 'name': 'Ada'})`. Locked fields still use up their
+dice, so a request without locks rolls exactly what it did before, and the locks are
+recorded under `request.locks` in the character's JSON.
+
 Errors are `RulesError.invalidRequest` (for example "Dwarf Mage is not a valid
 option.", the same wording as the Python engine) or `RulesError.badData` when a rules
 file is missing a value.
@@ -49,7 +59,15 @@ python3 swift/cross_check.py "$(swift build -c release --show-bin-path)/dd2e-rul
 (`--rules rules --seed 1000 --count 5 --level 9 --race Elf --class Fighter/Mage`).
 
 `.github/workflows/swift.yml` runs the tests and the cross-check on Linux, and the
-tests plus an iOS build on macOS.
+tests, an iOS build and a build of the iPhone app on macOS.
+
+## RollerKit
+
+`RollerKit` is what the iPhone app's screens show and do, kept out of SwiftUI so it
+builds and is tested on Linux: `RollOptions` and `RollChoices` (party size, level,
+race and class pickers), `PartyRoller` and `PartyMember` (rolling a party, field
+locks, re-rolling one character), and `CharacterSheet` (every line of the detail
+screen as text). The app itself is in `ios/`.
 
 ## Keeping the engines in step
 

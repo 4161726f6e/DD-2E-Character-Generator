@@ -1,0 +1,300 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		55DE0418005E5B5816359A67 /* rules in Resources */ = {isa = PBXBuildFile; fileRef = 006083930853426FE341405D /* rules */; };
+		1B678A7AA85F7073DC1AD7F4 /* male_names.txt in Resources */ = {isa = PBXBuildFile; fileRef = 3715C4D297E84B551CC90A7F /* male_names.txt */; };
+		51C25C26B6E33E6E975C34CA /* female_names.txt in Resources */ = {isa = PBXBuildFile; fileRef = 03093F1A732267731321BE50 /* female_names.txt */; };
+		4BD0C6DE75231A59B791322D /* RulesEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 84CD3F7078B90945759F217D /* RulesEngine */; };
+		C7A74EF4F5A12720D579F582 /* RollerKit in Frameworks */ = {isa = PBXBuildFile; productRef = E9707C425355AB16D4C76D24 /* RollerKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		D63EFEA57E259D6B25DAB0C0 /* PartyRoller.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PartyRoller.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		006083930853426FE341405D /* rules */ = {isa = PBXFileReference; lastKnownFileType = folder; name = rules; path = ../rules; sourceTree = SOURCE_ROOT; };
+		3715C4D297E84B551CC90A7F /* male_names.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = male_names.txt; path = ../male_names.txt; sourceTree = SOURCE_ROOT; };
+		03093F1A732267731321BE50 /* female_names.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = female_names.txt; path = ../female_names.txt; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		CF79A7BAA2F44E3C4AC96E29 /* PartyRoller */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PartyRoller;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CF1DE52A08152B1FD177939E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4BD0C6DE75231A59B791322D /* RulesEngine in Frameworks */,
+				C7A74EF4F5A12720D579F582 /* RollerKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B3600038734F4D113E8A3EF9 = {
+			isa = PBXGroup;
+			children = (
+				CF79A7BAA2F44E3C4AC96E29 /* PartyRoller */,
+				8150980050DAEA0B16E5B61F /* Shared rules */,
+				A6B307A4D6323CD75EEE865D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8150980050DAEA0B16E5B61F /* Shared rules */ = {
+			isa = PBXGroup;
+			children = (
+				006083930853426FE341405D /* rules */,
+				3715C4D297E84B551CC90A7F /* male_names.txt */,
+				03093F1A732267731321BE50 /* female_names.txt */,
+			);
+			name = "Shared rules";
+			sourceTree = "<group>";
+		};
+		A6B307A4D6323CD75EEE865D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D63EFEA57E259D6B25DAB0C0 /* PartyRoller.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FA1BEC8EF998CBE0EA9307F5 /* PartyRoller */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B6BA5DFFCB094B3562109B27 /* Build configuration list for PBXNativeTarget "PartyRoller" */;
+			buildPhases = (
+				4E2BD01A8F7EBC83EEF10B4B /* Sources */,
+				CF1DE52A08152B1FD177939E /* Frameworks */,
+				A7727FFC8ADB2B6DB2D66843 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CF79A7BAA2F44E3C4AC96E29 /* PartyRoller */,
+			);
+			name = PartyRoller;
+			packageProductDependencies = (
+				84CD3F7078B90945759F217D /* RulesEngine */,
+				E9707C425355AB16D4C76D24 /* RollerKit */,
+			);
+			productName = PartyRoller;
+			productReference = D63EFEA57E259D6B25DAB0C0 /* PartyRoller.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5A5A490CE2829ABB979352B6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					FA1BEC8EF998CBE0EA9307F5 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 889BDBDE26616C7ACE2AB269 /* Build configuration list for PBXProject "PartyRoller" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B3600038734F4D113E8A3EF9;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				90EC42727F1C41934FD21AFC /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A6B307A4D6323CD75EEE865D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FA1BEC8EF998CBE0EA9307F5 /* PartyRoller */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A7727FFC8ADB2B6DB2D66843 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55DE0418005E5B5816359A67 /* rules in Resources */,
+				1B678A7AA85F7073DC1AD7F4 /* male_names.txt in Resources */,
+				51C25C26B6E33E6E975C34CA /* female_names.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4E2BD01A8F7EBC83EEF10B4B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		FC19CD9F5D1D01CF91FB6859 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		953A3BF94073638F833FA465 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AED104E1990C9CFF8EED2DDD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Party Roller";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.partyroller;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A372517BEB681359A1AC8C3D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Party Roller";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.partyroller;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		889BDBDE26616C7ACE2AB269 /* Build configuration list for PBXProject "PartyRoller" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FC19CD9F5D1D01CF91FB6859 /* Debug */,
+				953A3BF94073638F833FA465 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B6BA5DFFCB094B3562109B27 /* Build configuration list for PBXNativeTarget "PartyRoller" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AED104E1990C9CFF8EED2DDD /* Debug */,
+				A372517BEB681359A1AC8C3D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		90EC42727F1C41934FD21AFC /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		84CD3F7078B90945759F217D /* RulesEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RulesEngine;
+		};
+		E9707C425355AB16D4C76D24 /* RollerKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RollerKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5A5A490CE2829ABB979352B6 /* Project object */;
+}

@@ -97,10 +97,13 @@ def strength_key(strength, exceptional):
 # Ability scores: 3d6 in order, re-roll
 #  the set if the average is too low
 #--------------------------------------
-def roll_abilities(rng):
+def roll_abilities(rng, locked=None):
+    # Locked scores still use up their dice, so locking a score never
+    #  changes how the rest of the character is rolled.
     floor = ABILITY_TABLES['rolling']['reroll_if_average_below']
     while True:
         scores = {a: roll_dice(rng, '3d6') for a in ABILITIES}
+        scores.update(locked or {})
         if sum(scores.values()) / 6 >= floor:
             return scores
 
@@ -420,7 +423,7 @@ def class_features(rng, class_name, levels, race, scores, armor):
 class RulesError(ValueError):
     pass
 
-def choose_race_and_class(rng, race_request=None, class_request=None, max_tries=100000):
+def choose_race_and_class(rng, race_request=None, class_request=None, max_tries=100000, locked_scores=None):
     if race_request and race_request not in RACES:
         raise RulesError('Race ' + race_request + ' is not a valid option.')
     if class_request and class_request not in COMBINATIONS:
@@ -430,7 +433,7 @@ def choose_race_and_class(rng, race_request=None, class_request=None, max_tries=
     if class_request and not race_request and not any(class_request in r['classes'] for r in RACES.values()):
         raise RulesError('Class ' + class_request + ' is not available to any race.')
     for _ in range(max_tries):
-        rolled = roll_abilities(rng)
+        rolled = roll_abilities(rng, locked_scores)
         races = allowed_races(rolled)
         if race_request:
             if race_request not in races:
@@ -449,20 +452,64 @@ def choose_race_and_class(rng, race_request=None, class_request=None, max_tries=
     raise RulesError('Could not roll a character that meets the request.')
 
 #--------------------------------------
+# Field locks: keep a rolled score,
+#  the gender or the name, and roll
+#  the rest. Returns the locks in a
+#  fixed shape (empty parts left out)
+#--------------------------------------
+def check_locks(locks):
+    if not locks:
+        return {}
+    unknown = sorted(set(locks) - {'abilities', 'gender', 'name'})
+    if unknown:
+        raise RulesError('Unknown lock ' + unknown[0] + '.')
+    out = {}
+    abilities = locks.get('abilities') or {}
+    for a in abilities:
+        if a not in ABILITIES:
+            raise RulesError('Unknown ability ' + str(a) + '.')
+    for a in ABILITIES:
+        if a in abilities:
+            v = abilities[a]
+            if isinstance(v, bool) or not isinstance(v, int) or not 3 <= v <= 18:
+                raise RulesError('Locked ' + a + ' must be 3 to 18.')
+    if abilities:
+        out['abilities'] = {a: abilities[a] for a in ABILITIES if a in abilities}
+        free = len(ABILITIES) - len(abilities)
+        best = sum(abilities.values()) + 18 * free
+        if best / 6 < ABILITY_TABLES['rolling']['reroll_if_average_below']:
+            raise RulesError('Locked scores are too low to reach the minimum average.')
+    if locks.get('gender') is not None:
+        if locks['gender'] not in ('Male', 'Female'):
+            raise RulesError('Locked gender must be Male or Female.')
+        out['gender'] = locks['gender']
+    if locks.get('name') is not None:
+        name = str(locks['name']).strip()
+        if not name:
+            raise RulesError('Locked name can\'t be empty.')
+        out['name'] = name
+    return out
+
+#--------------------------------------
 # Generate one complete character as
 #  plain data (the JSON corpus format)
 #--------------------------------------
-def generate_character(seed, level=1, race=None, class_name=None, names=None):
+def generate_character(seed, level=1, race=None, class_name=None, names=None, locks=None):
     if not 1 <= level <= 20:
         raise RulesError('Character level can only be 1-20')
+    locks = check_locks(locks)
     rng = Dice(seed)
-    rolled, race, scores, class_name = choose_race_and_class(rng, race, class_name)
+    rolled, race, scores, class_name = choose_race_and_class(rng, race, class_name,
+                                                             locked_scores=locks.get('abilities'))
     scores['STR'] = min(scores['STR'], 18)
     exceptional = exceptional_strength(rng, class_name, race, scores['STR'])
+    # Gender and name dice are drawn even when locked, as with scores
     gender = rng.choice(['Male', 'Female'])
+    gender = locks.get('gender', gender)
     if names is None:
         names = load_names()
     name = rng.choice(names[gender])
+    name = locks.get('name', name)
     r = RACES[race]
     height = r['height'][gender] + roll_dice(rng, r['height']['dice'])
     weight = r['weight'][gender] + roll_dice(rng, r['weight']['dice'])
@@ -478,7 +525,7 @@ def generate_character(seed, level=1, race=None, class_name=None, names=None):
     return {
         'schema': SCHEMA_VERSION,
         'seed': seed,
-        'request': {'level': level},
+        'request': dict({'level': level}, **({'locks': locks} if locks else {})),
         'name': name,
         'gender': gender,
         'race': race,
