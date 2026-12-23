@@ -74,6 +74,12 @@ final class PartyModel {
         }
     }
 
+    /// Shows the fixed screenshot party (see ScreenshotDemo); used only in screenshot mode.
+    func showScreenshotParty(_ party: [PartyMember]) {
+        options = ScreenshotDemo.options
+        self.party = party
+    }
+
     func toggleLock(_ field: LockableField, on id: UUID) {
         guard let i = party.firstIndex(where: { $0.id == id }) else { return }
         party[i].toggleLock(field)
@@ -92,7 +98,7 @@ final class PartyModel {
 
     func pdfFile(_ member: PartyMember, notes: String) -> SheetPDFFile {
         SheetPDFFile(member: member,
-                     extras: SheetExtras(shareCode: shareCode(member), notes: notes, appName: "Party Roller"),
+                     extras: SheetExtras(shareCode: shareCode(member), notes: notes, appName: AppInfo.name),
                      paper: paper)
     }
 

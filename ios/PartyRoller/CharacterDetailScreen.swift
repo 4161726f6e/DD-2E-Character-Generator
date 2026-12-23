@@ -16,13 +16,13 @@ struct CharacterDetailScreen: View {
             List {
                 Section {
                     Text(CharacterSheet(member.character).subtitle).foregroundStyle(.secondary)
-                    if let message = model.errorMessage { Text(message).foregroundStyle(.red) }
+                    if let message = model.errorMessage { ProblemText(message: message) }
                     if let savedMessage { Label(savedMessage, systemImage: "checkmark.circle").foregroundStyle(.green) }
                 }
                 CharacterSheetSections(member: member) { model.toggleLock($0, on: memberID) }
                 Section {
                     if let code = model.shareCode(member) {
-                        LabeledContent("Share code", value: code).font(.footnote).textSelection(.enabled)
+                        ShareCodeRow(code: code)
                     }
                     Text("Seed \(String(member.character.seed))").font(.footnote).foregroundStyle(.secondary)
                 }
@@ -49,5 +49,6 @@ struct CharacterDetailScreen: View {
         guard let state = model.savedState(member) else { return }
         context.insert(SavedCharacter(state))
         savedMessage = "Saved \(member.character.name) to the roster."
+        announce(savedMessage ?? "")
     }
 }

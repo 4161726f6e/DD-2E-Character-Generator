@@ -66,7 +66,7 @@ struct SheetRowView: View {
     let toggle: () -> Void
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
+        HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(row.label).font(.subheadline).foregroundStyle(.secondary)
                 Text(row.value)
@@ -74,15 +74,20 @@ struct SheetRowView: View {
                     Text(detail).font(.caption).foregroundStyle(.secondary)
                 }
             }
-            .accessibilityElement(children: .combine)
-            Spacer()
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(row.spokenLabel)
+            .accessibilityValue(row.spokenValue)
+            Spacer(minLength: 8)
             if row.lock != nil {
                 Button(action: toggle) {
                     Image(systemName: locked ? "lock.fill" : "lock.open")
                         .foregroundStyle(locked ? Color.accentColor : Color.secondary)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.borderless)
-                .accessibilityLabel(locked ? "Unlock \(row.label)" : "Lock \(row.label)")
+                .accessibilityLabel(locked ? "Unlock \(row.spokenLabel)" : "Lock \(row.spokenLabel)")
+                .accessibilityAddTraits(locked ? .isSelected : [])
             }
         }
     }

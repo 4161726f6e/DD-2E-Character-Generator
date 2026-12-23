@@ -138,3 +138,7 @@ dmypy.json
 xcuserdata/
 *.xcuserstate
 DerivedData/
+
+# Party Roller: local signing settings and screenshot output
+ios/Config/Signing.local.xcconfig
+ios/screenshots/

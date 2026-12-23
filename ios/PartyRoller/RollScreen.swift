@@ -11,7 +11,7 @@ struct RollScreen: View {
     var body: some View {
         Form {
             if let loadError = model.loadError {
-                Section { Text(loadError).foregroundStyle(.red) }
+                Section { ProblemText(message: loadError) }
             }
             Section("Options") {
                 Stepper("Characters: \(model.options.count)", value: $model.options.count, in: RollOptions.partySizes)
@@ -31,22 +31,20 @@ struct RollScreen: View {
                 } label: {
                     HStack {
                         Text(model.party.isEmpty ? "Roll party" : "Roll a new party")
-                        if model.isRolling { Spacer(); ProgressView() }
+                        if model.isRolling { Spacer(); ProgressView().accessibilityLabel("Rolling") }
                     }
                 }
                 .disabled(model.isRolling || model.roller == nil)
             }
             if let message = model.errorMessage {
-                Section { Text(message).foregroundStyle(.red) }
+                Section { ProblemText(message: message) }
             }
             if !model.party.isEmpty {
                 Section {
                     ForEach(model.party) { member in
                         NavigationLink(value: member.id) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(member.character.name).font(.headline)
-                                Text(member.summary).font(.subheadline).foregroundStyle(.secondary)
-                            }
+                            CharacterListRow(name: member.character.name, summary: member.summary,
+                                             spokenSummary: member.spokenSummary)
                         }
                         .swipeActions {
                             Button("Re-roll") { model.reroll(member.id) }.tint(.blue)
@@ -67,13 +65,23 @@ struct RollScreen: View {
                 }
             }
         }
-        .navigationTitle("Party Roller")
-        .onChange(of: model.party) { savedNames = [] }
+        .navigationTitle(AppInfo.name)
+        .onChange(of: model.party) { old, new in
+            savedNames = []
+            // A whole new party (not a single re-roll): say so, with a light tap.
+            if !new.isEmpty, Set(old.map(\.id)) != Set(new.map(\.id)) {
+                announce(new.count == 1 ? "Rolled 1 character." : "Rolled \(new.count) characters.")
+            }
+        }
+        .sensoryFeedback(.success, trigger: model.party.map(\.id))
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                NavigationLink(value: AppRoute.about) {
+                    Label("About", systemImage: "info.circle")
+                }
+            }
             ToolbarItem(placement: .primaryAction) {
-                NavigationLink {
-                    RosterScreen(model: model)
-                } label: {
+                NavigationLink(value: AppRoute.roster) {
                     Label("Roster", systemImage: "person.3")
                 }
             }
@@ -84,5 +92,6 @@ struct RollScreen: View {
         guard let state = model.savedState(member) else { return }
         context.insert(SavedCharacter(state))
         savedNames.append(member.character.name)
+        announce("Saved \(member.character.name) to the roster.")
     }
 }

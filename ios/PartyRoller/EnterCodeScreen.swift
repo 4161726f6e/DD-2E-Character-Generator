@@ -20,6 +20,7 @@ struct EnterCodeScreen: View {
                     .textInputAutocapitalization(.characters)
                     .autocorrectionDisabled()
                     .lineLimit(1...4)
+                    .accessibilityLabel("Share code")
                 PasteButton(payloadType: String.self) { strings in
                     if let first = strings.first { text = first }
                 }
@@ -27,17 +28,15 @@ struct EnterCodeScreen: View {
                 Text("Paste a share code, or the whole message it came in.")
             }
             if let problem {
-                Section { Text(problem).foregroundStyle(.red) }
+                Section { ProblemText(message: problem) }
             }
             if let rebuilt {
                 let member = rebuilt.member
                 Section("Character") {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(member.character.name).font(.headline)
-                        Text(member.summary).font(.subheadline).foregroundStyle(.secondary)
-                    }
+                    CharacterListRow(name: member.character.name, summary: member.summary,
+                                     spokenSummary: member.spokenSummary)
                     if !rebuilt.rulesMatch {
-                        Text(RebuiltCharacter.otherRulesNote).font(.footnote).foregroundStyle(.orange)
+                        ProblemText(message: RebuiltCharacter.otherRulesNote, tint: .orange).font(.footnote)
                     }
                     Button("Save to roster") { save(member) }
                 }
