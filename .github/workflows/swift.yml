@@ -1,0 +1,23 @@
+name: swift
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: swift:6.4-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: apt-get update && apt-get install -y --no-install-recommends python3
+      - run: swift build -c release --product dd2e-rules
+      - run: python3 swift/cross_check.py "$(swift build -c release --show-bin-path)/dd2e-rules"
+
+  apple:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: xcodebuild build -scheme RulesEngine -destination 'generic/platform=iOS' -quiet
