@@ -86,7 +86,7 @@ def getMythos():
         'Stoneskin (per 4th level Wizard Spell)','Soothing Word, able to remove fear and influence hostile reactions',\
         'Wizard Eye (per 4th level Wizard Spell)','Chain Lightning (per 6th level Wizard Spell)',\
         'Charm or Fascination, which could act as a suggestion spell',\
-        'Create Shelter (per 4th level Wizard Spell \"Leomund\'s Secure Shelter\")','Lower or Raise Water (per 6th level Wizard Spell)',\
+        'Create Shelter (per 4th level Wizard Spell \"Secure Shelter\")','Lower or Raise Water (per 6th level Wizard Spell)',\
         'Soothing Word, able to remove fear and influence hostile reactions', 'Wall of Force (per 5th level Wizard Spell)',\
         'Thunderclap, similar to 4th level Wizard spell \"Shout\"','Incite Berserker Rage, adding a +2 bonus to attack and damage rolls',\
         'Cone of Cold (per 5th level Wizard Spell)']
@@ -133,7 +133,7 @@ def getSpheres(my_class):
 #   Minor sphere access = 1st - 3rd level spells, limited by character level
 #--------------------------------------
 def getPriestSpells(spellsByLevel, my_Gspheres, my_Mspheres, my_class):
-    # Read random spells from PH, stored in priest_spells.csv, put in list
+    # Read spell names and game statistics from priest_spells.csv, put in list
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "priest_spells.csv"), encoding="utf-8-sig") as f:
         reader = csv.reader(f, delimiter=",")
         spells = list(reader)
@@ -250,7 +250,6 @@ def printPriestSpells(my_class,my_spells):
             print('Range: ' + str(my_spells[i][4]) + '\tComponents: ' + str(my_spells[i][5]))
             print('Duration: ' + str(my_spells[i][6]) + '\tCasting Time: ' +str(my_spells[i][7]))
             print('Area of Effect: ' + str(my_spells[i][8]) + '\tSaving Throw: ' + str(my_spells[i][9]))
-            print('\n' + str(my_spells[i][10]))
     print('\n\n2nd Level:')
     for i in range(0,len(my_spells)):
         if my_spells[i][0] == '2':
@@ -260,7 +259,6 @@ def printPriestSpells(my_class,my_spells):
             print('Range: ' + str(my_spells[i][4]) + '\tComponents: ' + str(my_spells[i][5]))
             print('Duration: ' + str(my_spells[i][6]) + '\tCasting Time: ' +str(my_spells[i][7]))
             print('Area of Effect: ' + str(my_spells[i][8]) + '\tSaving Throw: ' + str(my_spells[i][9]))
-            print('\n' + str(my_spells[i][10]))
     print('\n\n3rd Level:')
     for i in range(0,len(my_spells)):
         if my_spells[i][0] == '3':
@@ -270,7 +268,6 @@ def printPriestSpells(my_class,my_spells):
             print('Range: ' + str(my_spells[i][4]) + '\tComponents: ' + str(my_spells[i][5]))
             print('Duration: ' + str(my_spells[i][6]) + '\tCasting Time: ' +str(my_spells[i][7]))
             print('Area of Effect: ' + str(my_spells[i][8]) + '\tSaving Throw: ' + str(my_spells[i][9]))
-            print('\n' + str(my_spells[i][10]))
     if my_class != 'Ranger':
         print('\n\n4th Level:')
         for i in range(0,len(my_spells)):
@@ -281,7 +278,6 @@ def printPriestSpells(my_class,my_spells):
                 print('Range: ' + str(my_spells[i][4]) + '\tComponents: ' + str(my_spells[i][5]))
                 print('Duration: ' + str(my_spells[i][6]) + '\tCasting Time: ' +str(my_spells[i][7]))
                 print('Area of Effect: ' + str(my_spells[i][8]) + '\tSaving Throw: ' + str(my_spells[i][9]))
-                print('\n' + str(my_spells[i][10]))
         if my_class != 'Paladin':
             print('\n\n5th Level:')
             for i in range(0,len(my_spells)):
@@ -292,7 +288,6 @@ def printPriestSpells(my_class,my_spells):
                     print('Range: ' + str(my_spells[i][4]) + '\tComponents: ' + str(my_spells[i][5]))
                     print('Duration: ' + str(my_spells[i][6]) + '\tCasting Time: ' +str(my_spells[i][7]))
                     print('Area of Effect: ' + str(my_spells[i][8]) + '\tSaving Throw: ' + str(my_spells[i][9]))
-                    print('\n' + str(my_spells[i][10]))
             print('\n\n6th Level:')
             for i in range(0,len(my_spells)):
                 if my_spells[i][0] == '6':
@@ -302,7 +297,6 @@ def printPriestSpells(my_class,my_spells):
                     print('Range: ' + str(my_spells[i][4]) + '\tComponents: ' + str(my_spells[i][5]))
                     print('Duration: ' + str(my_spells[i][6]) + '\tCasting Time: ' +str(my_spells[i][7]))
                     print('Area of Effect: ' + str(my_spells[i][8]) + '\tSaving Throw: ' + str(my_spells[i][9]))
-                    print('\n' + str(my_spells[i][10]))
             print('\n\n7th Level:')
             for i in range(0,len(my_spells)):
                 if my_spells[i][0] == '7':
@@ -312,7 +306,6 @@ def printPriestSpells(my_class,my_spells):
                     print('Range: ' + str(my_spells[i][4]) + '\tComponents: ' + str(my_spells[i][5]))
                     print('Duration: ' + str(my_spells[i][6]) + '\tCasting Time: ' +str(my_spells[i][7]))
                     print('Area of Effect: ' + str(my_spells[i][8]) + '\tSaving Throw: ' + str(my_spells[i][9]))
-                    print('\n' + str(my_spells[i][10]))
 
     print('\n\n')
 
@@ -335,5 +328,5 @@ def csvPriestSpells(my_spells,my_name):
     with open(name2 + '_Priest_Spell_List.csv', 'w', newline='') as file:
         writer = csv.writer(file)
         writer.writerow(["Level","Name","School","Sphere","Range","Components","Duration","Casting Time",\
-            "Area of Effect","Saving Throw","Description"])
+            "Area of Effect","Saving Throw"])
         writer.writerows(my_spells)
