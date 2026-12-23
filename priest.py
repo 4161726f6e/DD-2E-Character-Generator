@@ -134,7 +134,7 @@ def getSpheres(my_class):
 #--------------------------------------
 def getPriestSpells(spellsByLevel, my_Gspheres, my_Mspheres, my_class):
     # Read random spells from PH, stored in priest_spells.csv, put in list
-    with open("priest_spells.csv") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "priest_spells.csv"), encoding="utf-8-sig") as f:
         reader = csv.reader(f, delimiter=",")
         spells = list(reader)
     # Randomly select spells from list, minding max number of spells allowed

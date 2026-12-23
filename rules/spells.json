@@ -1,0 +1,357 @@
+{
+  "_about": "Spell slots by caster level (arrays indexed by level - 1), wizard schools, and priest spheres. Spell names and descriptions stay in the CSV files.",
+  "wizard_slots": [
+    [1, 0, 0, 0, 0, 0, 0, 0, 0],
+    [2, 0, 0, 0, 0, 0, 0, 0, 0],
+    [2, 1, 0, 0, 0, 0, 0, 0, 0],
+    [3, 2, 0, 0, 0, 0, 0, 0, 0],
+    [4, 2, 1, 0, 0, 0, 0, 0, 0],
+    [4, 2, 2, 0, 0, 0, 0, 0, 0],
+    [4, 3, 2, 1, 0, 0, 0, 0, 0],
+    [4, 3, 3, 2, 0, 0, 0, 0, 0],
+    [4, 3, 3, 2, 1, 0, 0, 0, 0],
+    [4, 4, 3, 2, 2, 0, 0, 0, 0],
+    [4, 4, 4, 3, 3, 0, 0, 0, 0],
+    [4, 4, 4, 4, 4, 1, 0, 0, 0],
+    [5, 5, 5, 4, 4, 2, 0, 0, 0],
+    [5, 5, 5, 4, 4, 2, 1, 0, 0],
+    [5, 5, 5, 5, 5, 2, 1, 0, 0],
+    [5, 5, 5, 5, 5, 3, 2, 1, 0],
+    [5, 5, 5, 5, 5, 3, 3, 2, 0],
+    [5, 5, 5, 5, 5, 3, 3, 2, 1],
+    [5, 5, 5, 5, 5, 3, 3, 3, 1],
+    [5, 5, 5, 5, 5, 4, 3, 3, 2]
+  ],
+  "priest_slots": {
+    "wis_below_17": [
+      [1, 0, 0, 0, 0, 0, 0],
+      [2, 0, 0, 0, 0, 0, 0],
+      [2, 1, 0, 0, 0, 0, 0],
+      [3, 2, 0, 0, 0, 0, 0],
+      [3, 3, 1, 0, 0, 0, 0],
+      [3, 3, 2, 0, 0, 0, 0],
+      [3, 3, 2, 1, 0, 0, 0],
+      [3, 3, 3, 2, 0, 0, 0],
+      [4, 4, 3, 2, 1, 0, 0],
+      [4, 4, 3, 3, 2, 0, 0],
+      [5, 4, 4, 3, 2, 0, 0],
+      [6, 5, 5, 3, 2, 0, 0],
+      [6, 6, 6, 4, 2, 0, 0],
+      [6, 6, 6, 5, 3, 0, 0],
+      [6, 6, 6, 6, 4, 0, 0],
+      [7, 7, 7, 6, 4, 0, 0],
+      [7, 7, 7, 7, 5, 0, 0],
+      [8, 8, 8, 8, 6, 0, 0],
+      [9, 9, 8, 8, 6, 0, 0],
+      [9, 9, 9, 8, 7, 0, 0]
+    ],
+    "wis_17": [
+      [1, 0, 0, 0, 0, 0, 0],
+      [2, 0, 0, 0, 0, 0, 0],
+      [2, 1, 0, 0, 0, 0, 0],
+      [3, 2, 0, 0, 0, 0, 0],
+      [3, 3, 1, 0, 0, 0, 0],
+      [3, 3, 2, 0, 0, 0, 0],
+      [3, 3, 2, 1, 0, 0, 0],
+      [3, 3, 3, 2, 0, 0, 0],
+      [4, 4, 3, 2, 1, 0, 0],
+      [4, 4, 3, 3, 2, 0, 0],
+      [5, 4, 4, 3, 2, 1, 0],
+      [6, 5, 5, 3, 2, 2, 0],
+      [6, 6, 6, 4, 2, 2, 0],
+      [6, 6, 6, 5, 3, 2, 0],
+      [6, 6, 6, 6, 4, 2, 0],
+      [7, 7, 7, 6, 4, 3, 0],
+      [7, 7, 7, 7, 5, 3, 0],
+      [8, 8, 8, 8, 6, 4, 0],
+      [9, 9, 8, 8, 6, 4, 0],
+      [9, 9, 9, 8, 7, 5, 0]
+    ],
+    "wis_18_plus": [
+      [1, 0, 0, 0, 0, 0, 0],
+      [2, 0, 0, 0, 0, 0, 0],
+      [2, 1, 0, 0, 0, 0, 0],
+      [3, 2, 0, 0, 0, 0, 0],
+      [3, 3, 1, 0, 0, 0, 0],
+      [3, 3, 2, 0, 0, 0, 0],
+      [3, 3, 2, 1, 0, 0, 0],
+      [3, 3, 3, 2, 0, 0, 0],
+      [4, 4, 3, 2, 1, 0, 0],
+      [4, 4, 3, 3, 2, 0, 0],
+      [5, 4, 4, 3, 2, 1, 0],
+      [6, 5, 5, 3, 2, 2, 0],
+      [6, 6, 6, 4, 2, 2, 0],
+      [6, 6, 6, 5, 3, 2, 1],
+      [6, 6, 6, 6, 4, 2, 1],
+      [7, 7, 7, 6, 4, 3, 1],
+      [7, 7, 7, 7, 5, 3, 2],
+      [8, 8, 8, 8, 6, 4, 2],
+      [9, 9, 8, 8, 6, 4, 2],
+      [9, 9, 9, 8, 7, 5, 2]
+    ]
+  },
+  "paladin": {
+    "casting_level": [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 9],
+    "slots": [
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [0, 0, 0, 0],
+      [1, 0, 0, 0],
+      [2, 0, 0, 0],
+      [2, 1, 0, 0],
+      [2, 2, 0, 0],
+      [2, 2, 1, 0],
+      [3, 2, 1, 0],
+      [3, 2, 1, 1],
+      [3, 3, 2, 1],
+      [3, 3, 3, 1],
+      [3, 3, 3, 1],
+      [3, 3, 3, 2],
+      [3, 3, 3, 3]
+    ]
+  },
+  "ranger": {
+    "casting_level": [0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 9, 9],
+    "slots": [
+      [0, 0, 0],
+      [0, 0, 0],
+      [0, 0, 0],
+      [0, 0, 0],
+      [0, 0, 0],
+      [0, 0, 0],
+      [0, 0, 0],
+      [1, 0, 0],
+      [2, 0, 0],
+      [2, 1, 0],
+      [2, 2, 0],
+      [2, 2, 1],
+      [3, 2, 1],
+      [3, 2, 2],
+      [3, 3, 2],
+      [3, 3, 3],
+      [3, 3, 3],
+      [3, 3, 3],
+      [3, 3, 3],
+      [3, 3, 3]
+    ]
+  },
+  "bard_slots": [
+    [0, 0, 0, 0, 0, 0],
+    [1, 0, 0, 0, 0, 0],
+    [2, 0, 0, 0, 0, 0],
+    [2, 1, 0, 0, 0, 0],
+    [3, 1, 0, 0, 0, 0],
+    [3, 2, 0, 0, 0, 0],
+    [3, 2, 1, 0, 0, 0],
+    [3, 3, 1, 0, 0, 0],
+    [3, 3, 2, 0, 0, 0],
+    [3, 3, 2, 1, 0, 0],
+    [3, 3, 3, 1, 0, 0],
+    [3, 3, 3, 2, 0, 0],
+    [3, 3, 3, 2, 1, 0],
+    [3, 3, 3, 3, 1, 0],
+    [3, 3, 3, 3, 2, 0],
+    [4, 3, 3, 3, 2, 1],
+    [4, 4, 3, 3, 3, 1],
+    [4, 4, 4, 3, 3, 2],
+    [4, 4, 4, 4, 3, 2],
+    [4, 4, 4, 4, 4, 3]
+  ],
+  "general_mage": {"specialist": "Mage", "school": "General", "opposition": "None"},
+  "illusionist": {"specialist": "Illusionist", "school": "Illusion", "opposition": "Necromancy, Invocation/Evocation, and Abjuration"},
+  "wizard_schools": [
+    {
+      "specialist": "Abjurer",
+      "school": "Abjuration",
+      "opposition": "Alteration and Illusion",
+      "races": ["Human"],
+      "requires": {"WIS": 15}
+    },
+    {
+      "specialist": "Conjurer",
+      "school": "Conjuration/Summoning",
+      "opposition": "Greater Divination and Invocation",
+      "races": ["Human", "Half-Elf"],
+      "requires": {"CON": 15}
+    },
+    {
+      "specialist": "Diviner",
+      "school": "Greater Divination",
+      "opposition": "Conjuration/Summoning",
+      "races": ["Human", "Half-Elf", "Elf"],
+      "requires": {"WIS": 16}
+    },
+    {
+      "specialist": "Enchanter",
+      "school": "Enchantment/Charm",
+      "opposition": "Invocation/Evocation and Necromancy",
+      "races": ["Human", "Half-Elf", "Elf"],
+      "requires": {"CHA": 16}
+    },
+    {
+      "specialist": "Illusionist",
+      "school": "Illusion",
+      "opposition": "Necromancy, Invocation/Evocation, and Abjuration",
+      "races": ["Human"],
+      "requires": {"DEX": 16}
+    },
+    {
+      "specialist": "Invoker",
+      "school": "Invocation/Evocation",
+      "opposition": "Enchantment/Charm and Conjuration/Summoning",
+      "races": ["Human"],
+      "requires": {"CON": 16}
+    },
+    {
+      "specialist": "Necromancer",
+      "school": "Necromancy",
+      "opposition": "Illusion and Enchantment/Charm",
+      "races": ["Human"],
+      "requires": {"WIS": 16}
+    },
+    {
+      "specialist": "Transmuter",
+      "school": "Alteration",
+      "opposition": "Abjuration and Necromancy",
+      "races": ["Human", "Half-Elf"],
+      "requires": {"DEX": 15}
+    }
+  ],
+  "spheres": {
+    "Cleric": {
+      "major": ["All", "Astral", "Charm", "Combat", "Creation", "Divination", "Guardian", "Healing", "Necromantic", "Protection", "Summoning", "Sun"],
+      "minor": ["Elemental"]
+    },
+    "Druid": {
+      "major": ["All", "Animal", "Elemental", "Healing", "Plant", "Weather"],
+      "minor": ["Divination"]
+    },
+    "Paladin": {
+      "major": ["Combat", "Divination", "Healing", "Protection"],
+      "minor": ["Combat", "Divination", "Healing", "Protection"]
+    },
+    "Ranger": {
+      "major": ["Plant", "Animal"],
+      "minor": ["Plant", "Animal"]
+    }
+  },
+  "mythoi": [
+    {
+      "deity": "Agriculture",
+      "major_spheres": ["Plant", "Sun", "Weather", "All"],
+      "minor_spheres": ["Healing", "Creation"],
+      "granted_power": "Plant Growth (per 4th level Wizard Spell)",
+      "weapons": ["Bill-guisarme", "Flail", "Sickle"]
+    },
+    {
+      "deity": "Blacksmith",
+      "major_spheres": ["Creation", "Protection", "All"],
+      "minor_spheres": ["Guardian", "Elemental", "Combat"],
+      "granted_power": "Enchant Weapon (per 4th level Wizard Spell)",
+      "weapons": ["Warhammer"]
+    },
+    {
+      "deity": "Death",
+      "major_spheres": ["Necromantic", "Summoning", "Combat", "All"],
+      "minor_spheres": ["Astral"],
+      "granted_power": "Enervation (per 4th level Wizard Spell)",
+      "weapons": ["Sickle"]
+    },
+    {
+      "deity": "Disease",
+      "major_spheres": ["Healing", "Charm", "All"],
+      "minor_spheres": ["Necromantic", "Plant"],
+      "granted_power": "Contagion (per 4th level Wizard Spell)",
+      "weapons": ["Scourge", "Whip"]
+    },
+    {
+      "deity": "Earth",
+      "major_spheres": ["Elemental", "Guardian", "Protection", "All"],
+      "minor_spheres": ["Creation", "Divination"],
+      "granted_power": "Stoneskin (per 4th level Wizard Spell)",
+      "weapons": ["Pick"]
+    },
+    {
+      "deity": "Healing",
+      "major_spheres": ["Healing", "Necromantic", "Divination", "All"],
+      "minor_spheres": ["Protection", "Sun"],
+      "granted_power": "Soothing Word, able to remove fear and influence hostile reactions",
+      "weapons": ["Quarterstaff"]
+    },
+    {
+      "deity": "Hunt",
+      "major_spheres": ["Animal", "Divination", "All"],
+      "minor_spheres": ["Sun", "Combat"],
+      "granted_power": "Wizard Eye (per 4th level Wizard Spell)",
+      "weapons": ["Composite long bow", "Composite short bow", "Long bow", "Short bow", "Javelin", "Sling", "Spear"]
+    },
+    {
+      "deity": "Lightning",
+      "major_spheres": ["Elemental", "Weather", "Combat", "All"],
+      "minor_spheres": ["Protection", "Guardian"],
+      "granted_power": "Chain Lightning (per 6th level Wizard Spell)",
+      "weapons": ["Dart", "Javelin", "Spear"]
+    },
+    {
+      "deity": "Love",
+      "major_spheres": ["Healing", "Charm", "Protection", "Necromantic", "All"],
+      "minor_spheres": ["Astral", "Animal"],
+      "granted_power": "Charm or Fascination, which could act as a suggestion spell",
+      "weapons": ["Composite long bow", "Composite short bow", "Long bow", "Short bow"]
+    },
+    {
+      "deity": "Nature",
+      "major_spheres": ["Animal", "Creation", "Plant", "Sun", "Weather", "All"],
+      "minor_spheres": ["Healing"],
+      "granted_power": "Create Shelter (per 4th level Wizard Spell \"Leomund's Secure Shelter\")",
+      "weapons": ["Club", "Scimitar", "Sickle"]
+    },
+    {
+      "deity": "Oceans",
+      "major_spheres": ["Elemental", "Weather", "Combat", "All"],
+      "minor_spheres": ["Creation", "Healing", "Summoning"],
+      "granted_power": "Lower or Raise Water (per 6th level Wizard Spell)",
+      "weapons": ["Harpoon", "Spear", "Trident"]
+    },
+    {
+      "deity": "Peace",
+      "major_spheres": ["Charm", "Healing", "Sun", "Divination", "All"],
+      "minor_spheres": ["Protection", "Animal", "Plant"],
+      "granted_power": "Soothing Word, able to remove fear and influence hostile reactions",
+      "weapons": ["Quarterstaff"]
+    },
+    {
+      "deity": "Strength",
+      "major_spheres": ["Combat", "Healing", "Protection", "All"],
+      "minor_spheres": ["Sun", "Weather"],
+      "granted_power": "Wall of Force (per 5th level Wizard Spell)",
+      "weapons": ["Lucerne hammer", "Warhammer"]
+    },
+    {
+      "deity": "Thunder",
+      "major_spheres": ["Weather", "Combat", "Elemental", "Guardian", "All"],
+      "minor_spheres": ["Astral"],
+      "granted_power": "Thunderclap, similar to 4th level Wizard spell \"Shout\"",
+      "weapons": ["Club", "Mace", "Warhammer"]
+    },
+    {
+      "deity": "War",
+      "major_spheres": ["Combat", "Protection", "Summoning", "All"],
+      "minor_spheres": ["Charm", "Divination"],
+      "granted_power": "Incite Berserker Rage, adding a +2 bonus to attack and damage rolls",
+      "weapons": ["Battle axe", "Mace", "Morning star", "1-handed bastard sword", "2-handed bastard sword", "Broad sword", "Long sword", "Short sword", "2-handed sword", "Spear"]
+    },
+    {
+      "deity": "Wind",
+      "major_spheres": ["Elemental", "Weather", "Animal", "All"],
+      "minor_spheres": ["Healing", "Sun"],
+      "granted_power": "Cone of Cold (per 5th level Wizard Spell)",
+      "weapons": ["Blowgun", "Dart"]
+    }
+  ]
+}

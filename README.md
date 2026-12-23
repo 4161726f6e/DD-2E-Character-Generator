@@ -4,15 +4,24 @@ Dependency: ReportLab is required for PDF printing.
 
 2E_character_generator.py is a Python script which creates a playable D&D Second Edition character. Character creation rules are based off of the D&D 2E Player's Handbook.
 
-Usage: python 2E_character_generator.py -c <class> -r <race> -l <level> -n <number> -o <output>
-       -o pdf: Print to PDF (default)    con: Print to console
+Usage: python 2E_character_generator.py -c <class> -r <race> -l <level> -n <number> -o <output> -s <seed>
+       -o pdf: Print to PDF (default)    con: Print to console    json: Print JSON
 
 Calling 2E_character_generator.py with no arguments will generate 1 random level 1 character.
 
 Specify the desired character class with -c, the desired race with -r, the desired level with -l. The maximum level is 20.
   Example: 2E_character_generator.py -c Fighter -r Dwarf -l 12
 
-Additionally, you can specify how many characters to create with -n and specify whether the created character information should be printed to PDF or to the terminal console. If -o is not used, the default is to print a PDF character sheet for each character.
+Additionally, you can specify how many characters to create with -n and specify whether the created character information should be printed to PDF, the terminal console, or JSON. If -o is not used, the default is to print a PDF character sheet for each character.
+
+Every character has a seed, printed on the console and added to the PDF file name. Run with -s <seed> to roll the same character again; with -n, the seeds count up from the one you give.
+  Example: 2E_character_generator.py -o con -s 1234 -l 5
+
+Demihumans stop at their racial level limit (a level 20 dwarf fighter is level 15). Multiclass characters split their experience, so an elf Fighter/Mage at level 10 is a 9th-level fighter and a 10th-level mage.
+
+The rules tables (ability scores, races, classes, hit dice, THAC0, saving throws, spell slots and more) live in the rules/ folder as JSON, read by rules_engine.py. See rules/README.md for the format and the seeded dice.
+
+Tests: python -m pytest tests. tests/corpus/characters.json holds seeded characters with every expected value; rebuild it with python tests/make_corpus.py only when a rules change is meant to change characters.
 
 Character names are randomly chosen from male_names.txt and female_names.txt. These can be edited to fit your campaign, just keep one name per line. Gender is randomly assigned (binary is assumed).
 
