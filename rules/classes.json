@@ -1,0 +1,217 @@
+{
+  "_about": "Single classes (rules) and the class choices offered by the generator (combinations). xp is the minimum experience for levels 1-20. level_limits are DMG Table 7; a race not listed has no limit.",
+  "classes": {
+    "Fighter": {
+      "group": "warrior",
+      "requirements": {"STR": 9},
+      "alignments": ["LG", "LN", "LE", "NG", "TN", "NE", "CG", "CN", "CE"],
+      "xp": [0, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 750000, 1000000, 1250000, 1500000, 1750000, 2000000, 2250000, 2500000, 2750000, 3000000],
+      "level_limits": {"Dwarf": 15, "Elf": 12, "Gnome": 11, "Half-Elf": 14, "Halfling": 9}
+    },
+    "Paladin": {
+      "group": "warrior",
+      "requirements": {"STR": 12, "CON": 9, "WIS": 13, "CHA": 17},
+      "alignments": ["LG"],
+      "xp": [0, 2250, 4500, 9000, 18000, 36000, 75000, 150000, 300000, 600000, 900000, 1200000, 1500000, 1800000, 2100000, 2400000, 2700000, 3000000, 3300000, 3600000],
+      "save_bonus": 2,
+      "level_limits": {}
+    },
+    "Ranger": {
+      "group": "warrior",
+      "requirements": {"STR": 13, "DEX": 13, "CON": 14, "WIS": 14},
+      "alignments": ["LG", "NG", "CG"],
+      "xp": [0, 2250, 4500, 9000, 18000, 36000, 75000, 150000, 300000, 600000, 900000, 1200000, 1500000, 1800000, 2100000, 2400000, 2700000, 3000000, 3300000, 3600000],
+      "level_limits": {"Elf": 15, "Half-Elf": 16}
+    },
+    "Mage": {
+      "group": "wizard",
+      "requirements": {"INT": 9},
+      "alignments": ["LG", "LN", "LE", "NG", "TN", "NE", "CG", "CN", "CE"],
+      "xp": [0, 2500, 5000, 10000, 20000, 40000, 60000, 90000, 135000, 250000, 375000, 750000, 1125000, 1500000, 1875000, 2250000, 2625000, 3000000, 3375000, 3750000],
+      "level_limits": {"Elf": 15, "Half-Elf": 12}
+    },
+    "Wizard": {
+      "group": "wizard",
+      "requirements": {"INT": 9},
+      "alignments": ["LG", "LN", "LE", "NG", "TN", "NE", "CG", "CN", "CE"],
+      "xp": [0, 2500, 5000, 10000, 20000, 40000, 60000, 90000, 135000, 250000, 375000, 750000, 1125000, 1500000, 1875000, 2250000, 2625000, 3000000, 3375000, 3750000],
+      "note": "Specialist wizard; the school is rolled from wizard_schools in spells.json",
+      "level_limits": {"Elf": 15, "Half-Elf": 12}
+    },
+    "Illusionist": {
+      "group": "wizard",
+      "requirements": {"INT": 9, "DEX": 16},
+      "alignments": ["LG", "LN", "LE", "NG", "TN", "NE", "CG", "CN", "CE"],
+      "xp": [0, 2500, 5000, 10000, 20000, 40000, 60000, 90000, 135000, 250000, 375000, 750000, 1125000, 1500000, 1875000, 2250000, 2625000, 3000000, 3375000, 3750000],
+      "level_limits": {"Gnome": 15}
+    },
+    "Cleric": {
+      "group": "priest",
+      "requirements": {"WIS": 9},
+      "alignments": ["LG", "LN", "LE", "NG", "TN", "NE", "CG", "CN", "CE"],
+      "xp": [0, 1500, 3000, 6000, 13000, 27500, 55000, 110000, 225000, 450000, 675000, 900000, 1125000, 1350000, 1575000, 1800000, 2025000, 2250000, 2475000, 2700000],
+      "level_limits": {"Dwarf": 10, "Elf": 12, "Gnome": 9, "Half-Elf": 14, "Halfling": 8}
+    },
+    "Priest": {
+      "group": "priest",
+      "requirements": {"WIS": 9},
+      "alignments": ["LG", "LN", "LE", "NG", "TN", "NE", "CG", "CN", "CE"],
+      "xp": [0, 1500, 3000, 6000, 13000, 27500, 55000, 110000, 225000, 450000, 675000, 900000, 1125000, 1350000, 1575000, 1800000, 2025000, 2250000, 2475000, 2700000],
+      "note": "Priest of a specific mythos; uses the cleric XP table",
+      "level_limits": {"Dwarf": 10, "Elf": 12, "Gnome": 9, "Half-Elf": 14, "Halfling": 8}
+    },
+    "Druid": {
+      "group": "priest",
+      "requirements": {"WIS": 12, "CHA": 15},
+      "alignments": ["TN"],
+      "xp": [0, 2000, 4000, 7500, 12500, 20000, 35000, 60000, 90000, 125000, 200000, 300000, 750000, 1500000, 3000000, 3500000, 500000, 1000000, 1500000, 2000000],
+      "level_limits": {"Half-Elf": 9}
+    },
+    "Thief": {
+      "group": "rogue",
+      "requirements": {"DEX": 9},
+      "alignments": ["LN", "LE", "NG", "TN", "NE", "CG", "CN", "CE"],
+      "xp": [0, 1250, 2500, 5000, 10000, 20000, 40000, 70000, 110000, 160000, 220000, 440000, 660000, 880000, 1100000, 1320000, 1540000, 1760000, 1980000, 2200000],
+      "level_limits": {"Dwarf": 12, "Elf": 12, "Gnome": 13, "Half-Elf": 12, "Halfling": 15}
+    },
+    "Bard": {
+      "group": "rogue",
+      "requirements": {"DEX": 12, "INT": 13, "CHA": 15},
+      "alignments": ["LN", "NG", "TN", "NE", "CN"],
+      "xp": [0, 1250, 2500, 5000, 10000, 20000, 40000, 70000, 110000, 160000, 220000, 440000, 660000, 880000, 1100000, 1320000, 1540000, 1760000, 1980000, 2200000],
+      "level_limits": {}
+    }
+  },
+  "combinations": {
+    "Fighter": {
+      "classes": ["Fighter"],
+      "armor": ["Leather Armor", "Padded Armor", "Studded Leather", "Ring Mail", "Brigandine", "Scale Mail", "Hide Armor", "Chain Mail", "Splint Mail", "Banded Mail", "Bronze Plate Mail", "Plate Mail", "Field Plate", "Full Plate"],
+      "weapons": "all"
+    },
+    "Ranger": {
+      "classes": ["Ranger"],
+      "armor": ["Leather Armor", "Padded Armor", "Studded Leather"],
+      "weapons": "all"
+    },
+    "Wizard": {
+      "classes": ["Wizard"],
+      "armor": ["No Armor"],
+      "weapons": "wizard"
+    },
+    "Cleric": {
+      "classes": ["Cleric"],
+      "armor": ["Leather Armor", "Padded Armor", "Studded Leather", "Ring Mail", "Brigandine", "Scale Mail", "Hide Armor", "Chain Mail", "Splint Mail", "Banded Mail", "Bronze Plate Mail", "Plate Mail", "Field Plate", "Full Plate"],
+      "weapons": "cleric"
+    },
+    "Druid": {
+      "classes": ["Druid"],
+      "armor": ["Leather Armor", "Padded Armor", "Hide Armor"],
+      "weapons": "druid"
+    },
+    "Thief": {
+      "classes": ["Thief"],
+      "armor": ["Leather Armor", "Padded Armor", "Studded Leather"],
+      "weapons": "thief"
+    },
+    "Bard": {
+      "classes": ["Bard"],
+      "armor": ["Leather Armor", "Padded Armor", "Studded Leather", "Ring Mail", "Hide Armor", "Chain Mail"],
+      "weapons": "all"
+    },
+    "Paladin": {
+      "classes": ["Paladin"],
+      "armor": ["Leather Armor", "Padded Armor", "Studded Leather", "Ring Mail", "Brigandine", "Scale Mail", "Hide Armor", "Chain Mail", "Splint Mail", "Banded Mail", "Bronze Plate Mail", "Plate Mail", "Field Plate", "Full Plate"],
+      "weapons": "all"
+    },
+    "Fighter/Thief": {
+      "classes": ["Fighter", "Thief"],
+      "armor": ["Leather Armor", "Padded Armor", "Studded Leather"],
+      "weapons": "all"
+    },
+    "Fighter/Cleric": {
+      "classes": ["Fighter", "Cleric"],
+      "armor": ["Leather Armor", "Padded Armor", "Studded Leather", "Ring Mail", "Brigandine", "Scale Mail", "Hide Armor", "Chain Mail", "Splint Mail", "Banded Mail", "Bronze Plate Mail", "Plate Mail", "Field Plate", "Full Plate"],
+      "weapons": "cleric"
+    },
+    "Fighter/Mage": {
+      "classes": ["Fighter", "Mage"],
+      "armor": ["No Armor"],
+      "weapons": "all"
+    },
+    "Mage/Thief": {
+      "classes": ["Mage", "Thief"],
+      "armor": ["No Armor"],
+      "weapons": "thief"
+    },
+    "Fighter/Illusionist": {
+      "classes": ["Fighter", "Illusionist"],
+      "armor": ["No Armor"],
+      "weapons": "all"
+    },
+    "Cleric/Illusionist": {
+      "classes": ["Cleric", "Illusionist"],
+      "armor": ["No Armor"],
+      "weapons": "cleric"
+    },
+    "Cleric/Thief": {
+      "classes": ["Cleric", "Thief"],
+      "armor": ["Leather Armor", "Padded Armor", "Studded Leather"],
+      "weapons": "cleric"
+    },
+    "Illusionist/Thief": {
+      "classes": ["Illusionist", "Thief"],
+      "armor": ["No Armor"],
+      "weapons": "thief"
+    },
+    "Fighter/Druid": {
+      "classes": ["Fighter", "Druid"],
+      "armor": ["Leather Armor", "Padded Armor", "Hide Armor"],
+      "weapons": "druid"
+    },
+    "Cleric/Ranger": {
+      "classes": ["Cleric", "Ranger"],
+      "armor": ["Leather Armor", "Padded Armor", "Studded Leather"],
+      "weapons": "cleric"
+    },
+    "Cleric/Mage": {
+      "classes": ["Cleric", "Mage"],
+      "armor": ["No Armor"],
+      "weapons": "cleric"
+    },
+    "Druid/Mage": {
+      "classes": ["Druid", "Mage"],
+      "armor": ["No Armor"],
+      "weapons": "druid"
+    },
+    "Fighter/Mage/Cleric": {
+      "classes": ["Fighter", "Mage", "Cleric"],
+      "armor": ["No Armor"],
+      "weapons": "cleric"
+    },
+    "Fighter/Mage/Druid": {
+      "classes": ["Fighter", "Mage", "Druid"],
+      "armor": ["No Armor"],
+      "weapons": "druid"
+    },
+    "Fighter/Mage/Thief": {
+      "classes": ["Fighter", "Mage", "Thief"],
+      "armor": ["No Armor"],
+      "weapons": "all"
+    },
+    "Priest": {
+      "classes": ["Priest"],
+      "armor": ["Leather Armor", "Padded Armor", "Studded Leather", "Ring Mail", "Brigandine", "Scale Mail", "Hide Armor", "Chain Mail", "Splint Mail", "Banded Mail", "Bronze Plate Mail", "Plate Mail", "Field Plate", "Full Plate"],
+      "weapons": "mythos"
+    },
+    "Mage": {
+      "classes": ["Mage"],
+      "armor": ["No Armor"],
+      "weapons": "wizard"
+    },
+    "Illusionist": {
+      "classes": ["Illusionist"],
+      "armor": ["No Armor"],
+      "weapons": "wizard"
+    }
+  }
+}

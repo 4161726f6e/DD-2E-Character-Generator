@@ -1,0 +1,12 @@
+{
+  "_about": "Armour base AC (PHB Table 52; no shields) and weapon lists used for proficiency picks.",
+  "armor_ac": {"Leather Armor": 8, "Padded Armor": 8, "Studded Leather": 7, "Ring Mail": 7, "Brigandine": 6, "Scale Mail": 6, "Hide Armor": 6, "Chain Mail": 5, "Splint Mail": 4, "Banded Mail": 4, "Bronze Plate Mail": 4, "Plate Mail": 3, "Field Plate": 2, "Full Plate": 1, "No Armor": 10},
+  "weapon_lists": {
+    "all": ["Battle axe", "Blowgun", "Composite long bow", "Composite short bow", "Long bow", "Short bow", "Club", "Hand crossbow", "Heavy crossbow", "Light crossbow", "Dagger", "Dart", "Flail", "Mace", "Pick", "Hand/Throwing axe", "Harpoon", "Javelin", "Knife", "Morning star", "Awl pike", "Bardiche", "Bec de corbin", "Bill-guisarme", "Fauchard", "Fauchard-fork", "Glaive", "Glaive-guisarme", "Guisarme", "Guisarme-voulge", "Halberd", "Hook fauchard", "Lucerne hammer", "Military fork", "Partisan", "Ranseur", "Spetum", "Voulge", "Quarterstaff", "Scourge", "Sickle", "Sling", "Spear", "Staff sling", "1-handed bastard sword", "2-handed bastard sword", "Broad sword", "Khopesh", "Long sword", "Scimitar", "Short sword", "2-handed sword", "Trident", "Warhammer", "Whip"],
+    "cleric": ["Club", "Flail", "Mace", "Morning star", "Quarterstaff", "Staff sling", "Sling", "Warhammer"],
+    "wizard": ["Dagger", "Quarterstaff", "Staff sling", "Dart", "Knife", "Sling"],
+    "druid": ["Club", "Sickle", "Dart", "Spear", "Dagger", "Scimitar", "Quarterstaff", "Sling", "Staff sling"],
+    "thief": ["Club", "Dagger", "Dart", "Hand crossbow", "Knife", "Whip", "Short bow", "Sling", "Quarterstaff", "Staff sling", "Broad sword", "Long sword", "Short sword"],
+    "bows": ["Composite long bow", "Composite short bow", "Long bow", "Short bow"]
+  }
+}

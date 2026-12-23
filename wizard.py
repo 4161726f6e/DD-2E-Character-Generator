@@ -89,7 +89,7 @@ def getWizardSpells(my_class, school, spellsByLevel):
     #   not allocating all they could possibly know (max spells per level, etc.)
     if "Mage" in my_class or my_class == 'Bard':
         # Read random spells from PH, stored in wizard_spells.csv, put in list
-        with open("wizard_spells.csv") as f:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wizard_spells.csv"), encoding="utf-8-sig") as f:
             reader = csv.reader(f, delimiter=",")
             spells = list(reader)
         # Randomly select spells from list, minding max number of spells allowed
@@ -162,7 +162,7 @@ def getWizardSpells(my_class, school, spellsByLevel):
         
     if "Illusionist" in my_class or my_class == "Wizard":
             # Read random spells from PH, stored in wizard_spells.csv, put in list
-            with open("wizard_spells.csv") as f:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wizard_spells.csv"), encoding="utf-8-sig") as f:
                 reader = csv.reader(f, delimiter=",")
                 spells = list(reader)
             # Randomly select spells from list, minding max number of spells allowed
