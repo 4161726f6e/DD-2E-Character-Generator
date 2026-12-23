@@ -79,7 +79,37 @@ final class PartyModel {
         party[i].toggleLock(field)
     }
 
-    private static func message(_ error: Error) -> String {
-        (error as? RulesError)?.description ?? error.localizedDescription
+    // MARK: Saving, share codes and the PDF sheet (week 5)
+
+    /// Letter in the US and the other regions that use it, A4 elsewhere.
+    var paper: PaperSize { PaperSize.forRegion(Locale.current.region?.identifier) }
+
+    func shareCode(_ member: PartyMember) -> String? { try? roller?.shareCode(member) }
+
+    func savedState(_ member: PartyMember, notes: String = "") -> SavedCharacterState? {
+        try? roller?.savedState(member, notes: notes)
+    }
+
+    func pdfFile(_ member: PartyMember, notes: String) -> SheetPDFFile {
+        SheetPDFFile(member: member,
+                     extras: SheetExtras(shareCode: shareCode(member), notes: notes, appName: "Party Roller"),
+                     paper: paper)
+    }
+
+    /// Rebuilds a character from a share code, or says why the code can't be read.
+    func rebuild(code: String, lockKeys: [String] = []) -> Result<RebuiltCharacter, Error> {
+        guard let roller else { return .failure(RulesError.badData(loadError ?? "The rules are not loaded.")) }
+        return Result { try roller.rebuild(code: code, lockKeys: lockKeys) }
+    }
+
+    /// Re-rolls a saved character away from the main thread, keeping its locks.
+    func reroll(saved member: PartyMember) async throws -> PartyMember {
+        guard let roller else { throw RulesError.badData(loadError ?? "The rules are not loaded.") }
+        return try await Task.detached { try roller.reroll(member) }.value
+    }
+
+    static func message(_ error: Error) -> String {
+        if let e = error as? ShareCodeError { return e.description }
+        return (error as? RulesError)?.description ?? error.localizedDescription
     }
 }

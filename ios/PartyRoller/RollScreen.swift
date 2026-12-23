@@ -1,9 +1,12 @@
 import SwiftUI
+import SwiftData
 import RollerKit
 
-/// Week 4's roll screen: party size, level, race and class, then the rolled party.
+/// The roll screen: party size, level, race and class, then the rolled party.
 struct RollScreen: View {
     @Bindable var model: PartyModel
+    @Environment(\.modelContext) private var context
+    @State private var savedNames: [String] = []
 
     var body: some View {
         Form {
@@ -48,14 +51,38 @@ struct RollScreen: View {
                         .swipeActions {
                             Button("Re-roll") { model.reroll(member.id) }.tint(.blue)
                         }
+                        .swipeActions(edge: .leading) {
+                            Button("Save") { save(member) }.tint(.green)
+                        }
                     }
                 } header: {
                     Text("Party")
                 } footer: {
-                    Text("Swipe a character to re-roll it, or open it to lock fields first.")
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Swipe left to re-roll a character, right to save it, or open it to lock fields first.")
+                        if !savedNames.isEmpty {
+                            Text("Saved to the roster: \(savedNames.joined(separator: ", ")).")
+                        }
+                    }
                 }
             }
         }
         .navigationTitle("Party Roller")
+        .onChange(of: model.party) { savedNames = [] }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                NavigationLink {
+                    RosterScreen(model: model)
+                } label: {
+                    Label("Roster", systemImage: "person.3")
+                }
+            }
+        }
+    }
+
+    private func save(_ member: PartyMember) {
+        guard let state = model.savedState(member) else { return }
+        context.insert(SavedCharacter(state))
+        savedNames.append(member.character.name)
     }
 }

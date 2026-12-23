@@ -1,0 +1,954 @@
+{
+ "about": "Share codes that rules_engine/share_codes.py and the Swift package must agree on. Built by tests/make_share_codes.py.",
+ "format_version": 1,
+ "rules_fingerprint": 6580,
+ "valid": [
+  {
+   "request": {
+    "seed": 0,
+    "level": 1
+   },
+   "code": "2E-04CV-8080-W0",
+   "character": {
+    "seed": 0,
+    "name": "Zariyah",
+    "gender": "Female",
+    "race": "Human",
+    "class": "Wizard",
+    "levels": {
+     "Wizard": 1
+    },
+    "alignment": "LE",
+    "abilities": {
+     "STR": 5,
+     "DEX": 8,
+     "CON": 15,
+     "INT": 10,
+     "WIS": 14,
+     "CHA": 9
+    },
+    "rolled_abilities": {
+     "STR": 5,
+     "DEX": 8,
+     "CON": 15,
+     "INT": 10,
+     "WIS": 14,
+     "CHA": 9
+    },
+    "exceptional_strength": 0,
+    "hit_points": 2,
+    "armor_class": 10,
+    "thac0": 20
+   }
+  },
+  {
+   "request": {
+    "seed": 1,
+    "level": 20
+   },
+   "code": "2E-04CV-8501-X8",
+   "character": {
+    "seed": 1,
+    "name": "Wulfe",
+    "gender": "Male",
+    "race": "Elf",
+    "class": "Fighter",
+    "levels": {
+     "Fighter": 12
+    },
+    "alignment": "LG",
+    "abilities": {
+     "STR": 9,
+     "DEX": 14,
+     "CON": 8,
+     "INT": 14,
+     "WIS": 13,
+     "CHA": 16
+    },
+    "rolled_abilities": {
+     "STR": 9,
+     "DEX": 13,
+     "CON": 9,
+     "INT": 14,
+     "WIS": 13,
+     "CHA": 16
+    },
+    "exceptional_strength": 0,
+    "hit_points": 50,
+    "armor_class": 4,
+    "thac0": 9
+   }
+  },
+  {
+   "request": {
+    "seed": 127,
+    "level": 5
+   },
+   "code": "2E-04CV-81BZ-D4",
+   "character": {
+    "seed": 127,
+    "name": "Nazim",
+    "gender": "Male",
+    "race": "Half-Elf",
+    "class": "Thief",
+    "levels": {
+     "Thief": 5
+    },
+    "alignment": "LE",
+    "abilities": {
+     "STR": 14,
+     "DEX": 18,
+     "CON": 9,
+     "INT": 14,
+     "WIS": 9,
+     "CHA": 11
+    },
+    "rolled_abilities": {
+     "STR": 14,
+     "DEX": 18,
+     "CON": 9,
+     "INT": 14,
+     "WIS": 9,
+     "CHA": 11
+    },
+    "exceptional_strength": 0,
+    "hit_points": 19,
+    "armor_class": 4,
+    "thac0": 18
+   }
+  },
+  {
+   "request": {
+    "seed": 128,
+    "level": 5
+   },
+   "code": "2E-04CV-81C0-07FG",
+   "character": {
+    "seed": 128,
+    "name": "Salman",
+    "gender": "Male",
+    "race": "Human",
+    "class": "Thief",
+    "levels": {
+     "Thief": 5
+    },
+    "alignment": "LN",
+    "abilities": {
+     "STR": 5,
+     "DEX": 15,
+     "CON": 16,
+     "INT": 5,
+     "WIS": 14,
+     "CHA": 9
+    },
+    "rolled_abilities": {
+     "STR": 5,
+     "DEX": 15,
+     "CON": 16,
+     "INT": 5,
+     "WIS": 14,
+     "CHA": 9
+    },
+    "exceptional_strength": 0,
+    "hit_points": 29,
+    "armor_class": 6,
+    "thac0": 18
+   }
+  },
+  {
+   "request": {
+    "seed": 4242,
+    "level": 10,
+    "race": "Elf",
+    "class": "Fighter/Mage"
+   },
+   "code": "2E-04CV-8TMJ-45GM-HB4S-M8",
+   "character": {
+    "seed": 4242,
+    "name": "Zaden",
+    "gender": "Male",
+    "race": "Elf",
+    "class": "Fighter/Mage",
+    "levels": {
+     "Fighter": 9,
+     "Mage": 10
+    },
+    "alignment": "CG",
+    "abilities": {
+     "STR": 11,
+     "DEX": 10,
+     "CON": 14,
+     "INT": 9,
+     "WIS": 12,
+     "CHA": 9
+    },
+    "rolled_abilities": {
+     "STR": 11,
+     "DEX": 9,
+     "CON": 15,
+     "INT": 9,
+     "WIS": 12,
+     "CHA": 9
+    },
+    "exceptional_strength": 0,
+    "hit_points": 30,
+    "armor_class": 10,
+    "thac0": 12
+   }
+  },
+  {
+   "request": {
+    "seed": 4294967295,
+    "level": 3,
+    "class": "Paladin"
+   },
+   "code": "2E-04CV-8GZZ-ZZZZ-Y3SE-3NS0",
+   "character": {
+    "seed": 4294967295,
+    "name": "Azeeza",
+    "gender": "Female",
+    "race": "Human",
+    "class": "Paladin",
+    "levels": {
+     "Paladin": 3
+    },
+    "alignment": "LG",
+    "abilities": {
+     "STR": 13,
+     "DEX": 11,
+     "CON": 10,
+     "INT": 7,
+     "WIS": 13,
+     "CHA": 17
+    },
+    "rolled_abilities": {
+     "STR": 13,
+     "DEX": 11,
+     "CON": 10,
+     "INT": 7,
+     "WIS": 13,
+     "CHA": 17
+    },
+    "exceptional_strength": 0,
+    "hit_points": 12,
+    "armor_class": 8,
+    "thac0": 18
+   }
+  },
+  {
+   "request": {
+    "seed": 1099511627775,
+    "level": 12,
+    "race": "Dwarf"
+   },
+   "code": "2E-04CV-8B7Z-ZZZZ-ZZRZ-5Q8X-Y",
+   "character": {
+    "seed": 1099511627775,
+    "name": "Jahida",
+    "gender": "Female",
+    "race": "Dwarf",
+    "class": "Thief",
+    "levels": {
+     "Thief": 12
+    },
+    "alignment": "CN",
+    "abilities": {
+     "STR": 13,
+     "DEX": 12,
+     "CON": 14,
+     "INT": 6,
+     "WIS": 12,
+     "CHA": 8
+    },
+    "rolled_abilities": {
+     "STR": 13,
+     "DEX": 12,
+     "CON": 13,
+     "INT": 6,
+     "WIS": 12,
+     "CHA": 9
+    },
+    "exceptional_strength": 0,
+    "hit_points": 56,
+    "armor_class": 7,
+    "thac0": 15
+   }
+  },
+  {
+   "request": {
+    "seed": 18446744073709551615,
+    "level": 9,
+    "race": "Gnome",
+    "class": "Illusionist/Thief"
+   },
+   "code": "2E-04CV-8TFZ-ZZZZ-ZZZZ-ZZZZ-Y0B4-JVZR-G38",
+   "character": {
+    "seed": 18446744073709551615,
+    "name": "Shaq",
+    "gender": "Male",
+    "race": "Gnome",
+    "class": "Illusionist/Thief",
+    "levels": {
+     "Illusionist": 8,
+     "Thief": 9
+    },
+    "alignment": "LE",
+    "abilities": {
+     "STR": 6,
+     "DEX": 17,
+     "CON": 10,
+     "INT": 11,
+     "WIS": 8,
+     "CHA": 13
+    },
+    "rolled_abilities": {
+     "STR": 6,
+     "DEX": 17,
+     "CON": 10,
+     "INT": 10,
+     "WIS": 9,
+     "CHA": 13
+    },
+    "exceptional_strength": 0,
+    "hit_points": 27,
+    "armor_class": 7,
+    "thac0": 16
+   }
+  },
+  {
+   "request": {
+    "seed": 77,
+    "level": 7,
+    "race": "Half-Elf",
+    "class": "Fighter/Mage/Cleric"
+   },
+   "code": "2E-04CV-8STD-HGJH-07YB",
+   "character": {
+    "seed": 77,
+    "name": "Nina",
+    "gender": "Female",
+    "race": "Half-Elf",
+    "class": "Fighter/Mage/Cleric",
+    "levels": {
+     "Fighter": 6,
+     "Mage": 6,
+     "Cleric": 7
+    },
+    "alignment": "NG",
+    "abilities": {
+     "STR": 14,
+     "DEX": 9,
+     "CON": 12,
+     "INT": 12,
+     "WIS": 11,
+     "CHA": 10
+    },
+    "rolled_abilities": {
+     "STR": 14,
+     "DEX": 9,
+     "CON": 12,
+     "INT": 12,
+     "WIS": 11,
+     "CHA": 10
+    },
+    "exceptional_strength": 0,
+    "hit_points": 32,
+    "armor_class": 10,
+    "thac0": 15
+   }
+  },
+  {
+   "request": {
+    "seed": 900,
+    "level": 1,
+    "locks": {
+     "abilities": {
+      "STR": 17
+     }
+    }
+   },
+   "code": "2E-04CV-90C4-0W0Y-1M0",
+   "character": {
+    "seed": 900,
+    "name": "Kilchii",
+    "gender": "Male",
+    "race": "Human",
+    "class": "Mage",
+    "levels": {
+     "Mage": 1
+    },
+    "alignment": "CN",
+    "abilities": {
+     "STR": 17,
+     "DEX": 8,
+     "CON": 5,
+     "INT": 16,
+     "WIS": 11,
+     "CHA": 16
+    },
+    "rolled_abilities": {
+     "STR": 17,
+     "DEX": 8,
+     "CON": 5,
+     "INT": 16,
+     "WIS": 11,
+     "CHA": 16
+    },
+    "exceptional_strength": 0,
+    "hit_points": 3,
+    "armor_class": 10,
+    "thac0": 20
+   }
+  },
+  {
+   "request": {
+    "seed": 901,
+    "level": 4,
+    "locks": {
+     "abilities": {
+      "STR": 18,
+      "DEX": 3,
+      "CON": 14,
+      "INT": 9,
+      "WIS": 12,
+      "CHA": 16
+     }
+    }
+   },
+   "code": "2E-04CV-9145-0WZZ-1DMX-A4",
+   "character": {
+    "seed": 901,
+    "name": "Kaishori",
+    "gender": "Female",
+    "race": "Dwarf",
+    "class": "Fighter",
+    "levels": {
+     "Fighter": 4
+    },
+    "alignment": "LG",
+    "abilities": {
+     "STR": 18,
+     "DEX": 3,
+     "CON": 15,
+     "INT": 9,
+     "WIS": 12,
+     "CHA": 15
+    },
+    "rolled_abilities": {
+     "STR": 18,
+     "DEX": 3,
+     "CON": 14,
+     "INT": 9,
+     "WIS": 12,
+     "CHA": 16
+    },
+    "exceptional_strength": 63,
+    "hit_points": 23,
+    "armor_class": 10,
+    "thac0": 17
+   }
+  },
+  {
+   "request": {
+    "seed": 902,
+    "level": 8,
+    "race": "Human",
+    "class": "Ranger",
+    "locks": {
+     "abilities": {
+      "STR": 15,
+      "DEX": 14,
+      "CON": 15,
+      "WIS": 15
+     }
+    }
+   },
+   "code": "2E-04CV-9T46-0YE9-J41E-2Z5W-S98",
+   "character": {
+    "seed": 902,
+    "name": "Phressa",
+    "gender": "Female",
+    "race": "Human",
+    "class": "Ranger",
+    "levels": {
+     "Ranger": 8
+    },
+    "alignment": "CG",
+    "abilities": {
+     "STR": 15,
+     "DEX": 14,
+     "CON": 15,
+     "INT": 10,
+     "WIS": 15,
+     "CHA": 10
+    },
+    "rolled_abilities": {
+     "STR": 15,
+     "DEX": 14,
+     "CON": 15,
+     "INT": 10,
+     "WIS": 15,
+     "CHA": 10
+    },
+    "exceptional_strength": 0,
+    "hit_points": 33,
+    "armor_class": 7,
+    "thac0": 13
+   }
+  },
+  {
+   "request": {
+    "seed": 903,
+    "level": 2,
+    "locks": {
+     "gender": "Female"
+    }
+   },
+   "code": "2E-04CV-90M7-0X00-2K0",
+   "character": {
+    "seed": 903,
+    "name": "Ibera",
+    "gender": "Female",
+    "race": "Gnome",
+    "class": "Thief",
+    "levels": {
+     "Thief": 2
+    },
+    "alignment": "LE",
+    "abilities": {
+     "STR": 10,
+     "DEX": 15,
+     "CON": 8,
+     "INT": 8,
+     "WIS": 8,
+     "CHA": 15
+    },
+    "rolled_abilities": {
+     "STR": 10,
+     "DEX": 15,
+     "CON": 8,
+     "INT": 7,
+     "WIS": 9,
+     "CHA": 15
+    },
+    "exceptional_strength": 0,
+    "hit_points": 9,
+    "armor_class": 6,
+    "thac0": 20
+   }
+  },
+  {
+   "request": {
+    "seed": 904,
+    "level": 2,
+    "locks": {
+     "gender": "Male",
+     "name": "Lydan"
+    }
+   },
+   "code": "2E-04CV-90M8-0Z00-0048-AZ4G",
+   "character": {
+    "seed": 904,
+    "name": "Lydan",
+    "gender": "Male",
+    "race": "Human",
+    "class": "Fighter",
+    "levels": {
+     "Fighter": 2
+    },
+    "alignment": "NE",
+    "abilities": {
+     "STR": 10,
+     "DEX": 9,
+     "CON": 5,
+     "INT": 13,
+     "WIS": 12,
+     "CHA": 6
+    },
+    "rolled_abilities": {
+     "STR": 10,
+     "DEX": 9,
+     "CON": 5,
+     "INT": 13,
+     "WIS": 12,
+     "CHA": 6
+    },
+    "exceptional_strength": 0,
+    "hit_points": 8,
+    "armor_class": 6,
+    "thac0": 19
+   }
+  },
+  {
+   "request": {
+    "seed": 905,
+    "level": 6,
+    "locks": {
+     "gender": "Female",
+     "name": "Mia"
+    }
+   },
+   "code": "2E-04CV-91M9-0Z00-208Q-68J0",
+   "character": {
+    "seed": 905,
+    "name": "Mia",
+    "gender": "Female",
+    "race": "Elf",
+    "class": "Priest",
+    "levels": {
+     "Priest": 6
+    },
+    "alignment": "LE",
+    "abilities": {
+     "STR": 7,
+     "DEX": 9,
+     "CON": 8,
+     "INT": 11,
+     "WIS": 10,
+     "CHA": 12
+    },
+    "rolled_abilities": {
+     "STR": 7,
+     "DEX": 8,
+     "CON": 9,
+     "INT": 11,
+     "WIS": 10,
+     "CHA": 12
+    },
+    "exceptional_strength": 0,
+    "hit_points": 29,
+    "armor_class": 3,
+    "thac0": 18
+   }
+  },
+  {
+   "request": {
+    "seed": 906,
+    "level": 6,
+    "locks": {
+     "name": "Krynna"
+    }
+   },
+   "code": "2E-04CV-91MA-0Y00-3C4Q-NG",
+   "character": {
+    "seed": 906,
+    "name": "Krynna",
+    "gender": "Male",
+    "race": "Halfling",
+    "class": "Thief",
+    "levels": {
+     "Thief": 6
+    },
+    "alignment": "TN",
+    "abilities": {
+     "STR": 9,
+     "DEX": 13,
+     "CON": 10,
+     "INT": 7,
+     "WIS": 10,
+     "CHA": 8
+    },
+    "rolled_abilities": {
+     "STR": 10,
+     "DEX": 12,
+     "CON": 10,
+     "INT": 7,
+     "WIS": 10,
+     "CHA": 8
+    },
+    "exceptional_strength": 0,
+    "hit_points": 21,
+    "armor_class": 8,
+    "thac0": 18
+   }
+  },
+  {
+   "request": {
+    "seed": 907,
+    "level": 11,
+    "race": "Halfling",
+    "class": "Thief",
+    "locks": {
+     "abilities": {
+      "DEX": 18,
+      "CHA": 5
+     },
+     "gender": "Male",
+     "name": "Ötzi Bramblefoot"
+    }
+   },
+   "code": "2E-04CV-9TWB-0WHH-GQKK-WBS0-00GH-REB7-8YK9-4117-4RBD-C9P6-ASKF-DXTA-4",
+   "character": {
+    "seed": 907,
+    "name": "Ötzi Bramblefoot",
+    "gender": "Male",
+    "race": "Halfling",
+    "class": "Thief",
+    "levels": {
+     "Thief": 11
+    },
+    "alignment": "CE",
+    "abilities": {
+     "STR": 8,
+     "DEX": 19,
+     "CON": 14,
+     "INT": 6,
+     "WIS": 10,
+     "CHA": 5
+    },
+    "rolled_abilities": {
+     "STR": 9,
+     "DEX": 18,
+     "CON": 14,
+     "INT": 6,
+     "WIS": 10,
+     "CHA": 5
+    },
+    "exceptional_strength": 0,
+    "hit_points": 43,
+    "armor_class": 3,
+    "thac0": 15
+   }
+  },
+  {
+   "request": {
+    "seed": 908,
+    "level": 1,
+    "locks": {
+     "name": "佐藤 花子"
+    }
+   },
+   "code": "2E-04CV-90CC-0Y00-43F4-QP8E-H5X4-43M8-NCF5-NP8A-P",
+   "character": {
+    "seed": 908,
+    "name": "佐藤 花子",
+    "gender": "Male",
+    "race": "Dwarf",
+    "class": "Fighter",
+    "levels": {
+     "Fighter": 1
+    },
+    "alignment": "LN",
+    "abilities": {
+     "STR": 10,
+     "DEX": 8,
+     "CON": 19,
+     "INT": 15,
+     "WIS": 8,
+     "CHA": 5
+    },
+    "rolled_abilities": {
+     "STR": 10,
+     "DEX": 8,
+     "CON": 18,
+     "INT": 15,
+     "WIS": 8,
+     "CHA": 6
+    },
+    "exceptional_strength": 0,
+    "hit_points": 8,
+    "armor_class": 3,
+    "thac0": 20
+   }
+  },
+  {
+   "request": {
+    "seed": 123456789012,
+    "level": 15,
+    "race": "Half-Orc",
+    "class": "Fighter/Cleric"
+   },
+   "code": "2E-04CV-8VWM-PKJF-9JR3-0KAD-J6Z8",
+   "character": {
+    "seed": 123456789012,
+    "name": "Barak",
+    "gender": "Male",
+    "race": "Half-Orc",
+    "class": "Fighter/Cleric",
+    "levels": {
+     "Fighter": 14,
+     "Cleric": 15
+    },
+    "alignment": "CG",
+    "abilities": {
+     "STR": 9,
+     "DEX": 13,
+     "CON": 16,
+     "INT": 10,
+     "WIS": 14,
+     "CHA": 6
+    },
+    "rolled_abilities": {
+     "STR": 8,
+     "DEX": 13,
+     "CON": 15,
+     "INT": 10,
+     "WIS": 14,
+     "CHA": 8
+    },
+    "exceptional_strength": 0,
+    "hit_points": 76,
+    "armor_class": 2,
+    "thac0": 7
+   }
+  },
+  {
+   "request": {
+    "seed": 31337,
+    "level": 20,
+    "class": "Fighter/Mage/Druid",
+    "locks": {
+     "abilities": {
+      "WIS": 13,
+      "INT": 13
+     },
+     "gender": "Female",
+     "name": "Ajei"
+    }
+   },
+   "code": "2E-04CV-9N79-YG0Q-R06R-N80G-3WVD-Y4",
+   "character": {
+    "seed": 31337,
+    "name": "Ajei",
+    "gender": "Female",
+    "race": "Half-Elf",
+    "class": "Fighter/Mage/Druid",
+    "levels": {
+     "Fighter": 14,
+     "Mage": 12,
+     "Druid": 9
+    },
+    "alignment": "TN",
+    "abilities": {
+     "STR": 9,
+     "DEX": 9,
+     "CON": 11,
+     "INT": 13,
+     "WIS": 13,
+     "CHA": 16
+    },
+    "rolled_abilities": {
+     "STR": 9,
+     "DEX": 9,
+     "CON": 11,
+     "INT": 13,
+     "WIS": 13,
+     "CHA": 16
+    },
+    "exceptional_strength": 0,
+    "hit_points": 44,
+    "armor_class": 10,
+    "thac0": 7
+   }
+  }
+ ],
+ "other_rules": {
+  "code": "2E-051Y-WTMJ-45GM-HB4S-V8",
+  "request": {
+   "seed": 4242,
+   "level": 10,
+   "race": "Elf",
+   "class": "Fighter/Mage"
+  }
+ },
+ "invalid": [
+  {
+   "code": "",
+   "error": "not_a_code"
+  },
+  {
+   "code": "hello there",
+   "error": "not_a_code"
+  },
+  {
+   "code": "2E-UUUU",
+   "error": "not_a_code"
+  },
+  {
+   "code": "2E-04CV-8TMJ-45GM-HB4SXM8",
+   "error": "typo"
+  },
+  {
+   "code": "2E-04CV-8TMJ-45GM-HB4S-",
+   "error": "typo"
+  },
+  {
+   "code": "2E-04CV-8TMJ-45GM-HB4S-M8Q",
+   "error": "typo"
+  },
+  {
+   "code": "2E-04CV-9R8",
+   "error": "cut_short"
+  },
+  {
+   "code": "2E-08CV-8085-88",
+   "error": "newer_version"
+  },
+  {
+   "code": "2E-04CV-8005-08",
+   "error": "bad_value"
+  },
+  {
+   "code": "2E-04CV-8585-BC",
+   "error": "bad_value"
+  },
+  {
+   "code": "2E-04CV-8885-0003-E",
+   "error": "unknown_name"
+  },
+  {
+   "code": "2E-04CV-8085-1610",
+   "error": "bad_value"
+  },
+  {
+   "code": "2E-04CV-9085-00PG",
+   "error": "bad_value"
+  },
+  {
+   "code": "2E-04CV-9085-8013-T",
+   "error": "bad_value"
+  },
+  {
+   "code": "2E-04CV-9085-G000-005F",
+   "error": "unknown_name"
+  },
+  {
+   "code": "2E-04CV-9085-G010-5GS8-WR",
+   "error": "bad_value"
+  },
+  {
+   "code": "2E-04CV-9085-7W00-0000",
+   "error": "bad_value"
+  },
+  {
+   "code": "2E-04CV-80FZ-ZZZZ-ZZZZ-ZZZZ-ZZR1-ZM",
+   "error": "bad_value"
+  },
+  {
+   "code": "2E-04CV-8R85-5Q8J-W7B4",
+   "error": "bad_value"
+  }
+ ],
+ "pasted": [
+  {
+   "text": "Meet my dwarf: 2E-04CV-8B7Z-ZZZZ-ZZRZ-5Q8X-Y (rolled in Party Roller)",
+   "code": "2E-04CV-8B7Z-ZZZZ-ZZRZ-5Q8X-Y"
+  },
+  {
+   "text": "2e-04cv-8tmj-45gm-hb4s-m8",
+   "code": "2E-04CV-8TMJ-45GM-HB4S-M8"
+  },
+  {
+   "text": " 04CV 8TMJ 45GM HB4S M8\n",
+   "code": "2E-04CV-8TMJ-45GM-HB4S-M8"
+  },
+  {
+   "text": "2E 04CV 8GZZ ZZZZ Y3SE 3NS0",
+   "code": "2E-04CV-8GZZ-ZZZZ-Y3SE-3NS0"
+  },
+  {
+   "text": "O4CV-8O8O-WO",
+   "code": "2E-04CV-8080-W0"
+  }
+ ]
+}
