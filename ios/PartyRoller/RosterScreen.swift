@@ -19,23 +19,18 @@ struct RosterScreen: View {
         List {
             ForEach(shown) { record in
                 NavigationLink(value: record) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(record.name).font(.headline)
-                        Text(record.summary).font(.subheadline).foregroundStyle(.secondary)
-                        if !record.notes.isEmpty {
-                            Text(record.notes).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                        }
-                    }
+                    CharacterListRow(name: record.name, summary: record.summary,
+                                     spokenSummary: Spoken.savedSummary(record.summary), notes: record.notes)
                 }
                 .swipeActions(edge: .trailing) {
-                    Button("Delete", role: .destructive) { context.delete(record) }
+                    Button("Delete", role: .destructive) { delete(record) }
                 }
                 .swipeActions(edge: .leading) {
                     Button("Duplicate") { duplicate(record) }.tint(.indigo)
                 }
                 .contextMenu {
                     Button { duplicate(record) } label: { Label("Duplicate", systemImage: "plus.square.on.square") }
-                    Button(role: .destructive) { context.delete(record) } label: { Label("Delete", systemImage: "trash") }
+                    Button(role: .destructive) { delete(record) } label: { Label("Delete", systemImage: "trash") }
                 }
             }
         }
@@ -64,5 +59,12 @@ struct RosterScreen: View {
 
     private func duplicate(_ record: SavedCharacter) {
         context.insert(SavedCharacter(record.state))
+        announce("Duplicated \(record.name).")
+    }
+
+    private func delete(_ record: SavedCharacter) {
+        let name = record.name
+        context.delete(record)
+        announce("Deleted \(name).")
     }
 }

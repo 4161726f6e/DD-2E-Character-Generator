@@ -15,10 +15,10 @@ struct SavedCharacterScreen: View {
     var body: some View {
         List {
             if let errorMessage {
-                Section { Text(errorMessage).foregroundStyle(.red) }
+                Section { ProblemText(message: errorMessage) }
             }
             if !rulesMatch {
-                Section { Text(RebuiltCharacter.otherRulesNote).foregroundStyle(.orange) }
+                Section { ProblemText(message: RebuiltCharacter.otherRulesNote, tint: .orange) }
             }
             Section("Notes") {
                 TextField("Notes for this character", text: $record.notes, axis: .vertical)
@@ -27,7 +27,7 @@ struct SavedCharacterScreen: View {
             if let member {
                 CharacterSheetSections(member: member) { toggle($0) }
                 Section {
-                    LabeledContent("Share code", value: record.code).font(.footnote).textSelection(.enabled)
+                    ShareCodeRow(code: record.code)
                     Text("Saved \(record.created.formatted(date: .abbreviated, time: .shortened))")
                         .font(.footnote).foregroundStyle(.secondary)
                 }

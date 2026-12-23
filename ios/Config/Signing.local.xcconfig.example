@@ -1,0 +1,10 @@
+// Copy this file to Signing.local.xcconfig (same folder) and fill in both lines.
+//
+// PRODUCT_BUNDLE_IDENTIFIER: the bundle ID you register at developer.apple.com and pick
+//   when you create the app in App Store Connect, for example com.yourdomain.partyroller.
+//   It can't be changed after the first upload.
+// DEVELOPMENT_TEAM: your 10-character Team ID, shown under Membership details at
+//   developer.apple.com/account.
+
+PRODUCT_BUNDLE_IDENTIFIER = com.yourdomain.partyroller
+DEVELOPMENT_TEAM = ABCDE12345

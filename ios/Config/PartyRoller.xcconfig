@@ -1,0 +1,11 @@
+// Party Roller build settings that change per developer account.
+//
+// Before archiving for TestFlight, copy Signing.local.xcconfig.example to
+// Signing.local.xcconfig in this folder and fill in your bundle ID and team ID.
+// That file is ignored by git, so your team ID stays on your Mac. Without it the app
+// still builds for the simulator with the placeholder bundle ID below.
+
+PRODUCT_BUNDLE_IDENTIFIER = com.example.partyroller
+DEVELOPMENT_TEAM =
+
+#include? "Signing.local.xcconfig"

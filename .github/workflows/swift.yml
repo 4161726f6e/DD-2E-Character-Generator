@@ -25,3 +25,16 @@ jobs:
         run: >
           xcodebuild build -project ios/PartyRoller.xcodeproj -scheme PartyRoller
           -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Build the app as TestFlight would (Release, for a device, unsigned)
+        run: >
+          xcodebuild build -project ios/PartyRoller.xcodeproj -scheme PartyRoller -configuration Release
+          -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Run the app on a simulator and take screenshots
+        run: ios/scripts/screenshots.sh "$RUNNER_TEMP/screenshots"
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: party-roller-screenshots
+          path: ${{ runner.temp }}/screenshots
+          if-no-files-found: ignore
