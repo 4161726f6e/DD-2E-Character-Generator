@@ -88,7 +88,7 @@ def getWizardSpells(my_class, school, spellsByLevel):
     #   only allocating the number it is possible to cast at their level,
     #   not allocating all they could possibly know (max spells per level, etc.)
     if "Mage" in my_class or my_class == 'Bard':
-        # Read random spells from PH, stored in wizard_spells.csv, put in list
+        # Read spell names and game statistics from wizard_spells.csv, put in list
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wizard_spells.csv"), encoding="utf-8-sig") as f:
             reader = csv.reader(f, delimiter=",")
             spells = list(reader)
@@ -161,7 +161,7 @@ def getWizardSpells(my_class, school, spellsByLevel):
                 count -= 1
         
     if "Illusionist" in my_class or my_class == "Wizard":
-            # Read random spells from PH, stored in wizard_spells.csv, put in list
+            # Read spell names and game statistics from wizard_spells.csv, put in list
             with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wizard_spells.csv"), encoding="utf-8-sig") as f:
                 reader = csv.reader(f, delimiter=",")
                 spells = list(reader)
@@ -383,7 +383,6 @@ def printWizardSpells(my_class,my_spells):
             print('Range: ' + str(my_spells[i][3]) + '\tComponents: ' + str(my_spells[i][4]))
             print('Duration: ' + str(my_spells[i][5]) + '\tCasting Time: ' +str(my_spells[i][6]))
             print('Area of Effect: ' + str(my_spells[i][7]) + '\tSaving Throw: ' + str(my_spells[i][8]))
-            print('\n' + str(my_spells[i][9]))
     print('\n\n2nd Level:')
     for i in range(0,len(my_spells)):
         if my_spells[i][0] == '2':
@@ -392,7 +391,6 @@ def printWizardSpells(my_class,my_spells):
             print('Range: ' + str(my_spells[i][3]) + '\tComponents: ' + str(my_spells[i][4]))
             print('Duration: ' + str(my_spells[i][5]) + '\tCasting Time: ' +str(my_spells[i][6]))
             print('Area of Effect: ' + str(my_spells[i][7]) + '\tSaving Throw: ' + str(my_spells[i][8]))
-            print('\n' + str(my_spells[i][9]))
     print('\n\n3rd Level:')
     for i in range(0,len(my_spells)):
         if my_spells[i][0] == '3':
@@ -401,7 +399,6 @@ def printWizardSpells(my_class,my_spells):
             print('Range: ' + str(my_spells[i][3]) + '\tComponents: ' + str(my_spells[i][4]))
             print('Duration: ' + str(my_spells[i][5]) + '\tCasting Time: ' +str(my_spells[i][6]))
             print('Area of Effect: ' + str(my_spells[i][7]) + '\tSaving Throw: ' + str(my_spells[i][8]))
-            print('\n' + str(my_spells[i][9]))
     print('\n\n4th Level:')
     for i in range(0,len(my_spells)):
         if my_spells[i][0] == '4':
@@ -410,7 +407,6 @@ def printWizardSpells(my_class,my_spells):
             print('Range: ' + str(my_spells[i][3]) + '\tComponents: ' + str(my_spells[i][4]))
             print('Duration: ' + str(my_spells[i][5]) + '\tCasting Time: ' +str(my_spells[i][6]))
             print('Area of Effect: ' + str(my_spells[i][7]) + '\tSaving Throw: ' + str(my_spells[i][8]))
-            print('\n' + str(my_spells[i][9]))
     print('\n\n5th Level:')
     for i in range(0,len(my_spells)):
         if my_spells[i][0] == '5':
@@ -419,7 +415,6 @@ def printWizardSpells(my_class,my_spells):
             print('Range: ' + str(my_spells[i][3]) + '\tComponents: ' + str(my_spells[i][4]))
             print('Duration: ' + str(my_spells[i][5]) + '\tCasting Time: ' +str(my_spells[i][6]))
             print('Area of Effect: ' + str(my_spells[i][7]) + '\tSaving Throw: ' + str(my_spells[i][8]))
-            print('\n' + str(my_spells[i][9]))
     print('\n\n6th Level:')
     for i in range(0,len(my_spells)):
         if my_spells[i][0] == '6':
@@ -428,7 +423,6 @@ def printWizardSpells(my_class,my_spells):
             print('Range: ' + str(my_spells[i][3]) + '\tComponents: ' + str(my_spells[i][4]))
             print('Duration: ' + str(my_spells[i][5]) + '\tCasting Time: ' +str(my_spells[i][6]))
             print('Area of Effect: ' + str(my_spells[i][7]) + '\tSaving Throw: ' + str(my_spells[i][8]))
-            print('\n' + str(my_spells[i][9]))
     if "Bard" not in my_class:
         print('\n\n7th Level:')
         for i in range(0,len(my_spells)):
@@ -438,7 +432,6 @@ def printWizardSpells(my_class,my_spells):
                 print('Range: ' + str(my_spells[i][3]) + '\tComponents: ' + str(my_spells[i][4]))
                 print('Duration: ' + str(my_spells[i][5]) + '\tCasting Time: ' +str(my_spells[i][6]))
                 print('Area of Effect: ' + str(my_spells[i][7]) + '\tSaving Throw: ' + str(my_spells[i][8]))
-                print('\n' + str(my_spells[i][9]))
         print('\n\n8th Level:')
         for i in range(0,len(my_spells)):
             if my_spells[i][0] == '8':
@@ -447,7 +440,6 @@ def printWizardSpells(my_class,my_spells):
                 print('Range: ' + str(my_spells[i][3]) + '\tComponents: ' + str(my_spells[i][4]))
                 print('Duration: ' + str(my_spells[i][5]) + '\tCasting Time: ' +str(my_spells[i][6]))
                 print('Area of Effect: ' + str(my_spells[i][7]) + '\tSaving Throw: ' + str(my_spells[i][8]))
-                print('\n' + str(my_spells[i][9]))
         print('\n\n9th Level:')
         for i in range(0,len(my_spells)):
             if my_spells[i][0] == '9':
@@ -456,7 +448,6 @@ def printWizardSpells(my_class,my_spells):
                 print('Range: ' + str(my_spells[i][3]) + '\tComponents: ' + str(my_spells[i][4]))
                 print('Duration: ' + str(my_spells[i][5]) + '\tCasting Time: ' +str(my_spells[i][6]))
                 print('Area of Effect: ' + str(my_spells[i][7]) + '\tSaving Throw: ' + str(my_spells[i][8]))
-                print('\n' + str(my_spells[i][9]))
         print('\n\n')
 
 #--------------------------------------
@@ -478,5 +469,5 @@ def csvWizardSpells(my_spells,my_name):
     with open(name2 + '_Wizard_Spell_List.csv', 'w', newline='') as file:
         writer = csv.writer(file)
         writer.writerow(["Level","Name","School","Range","Components","Duration","Casting Time",\
-            "Area of Effect","Saving Throw","Description"])
+            "Area of Effect","Saving Throw"])
         writer.writerows(my_spells)

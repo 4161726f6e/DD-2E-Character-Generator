@@ -25,7 +25,7 @@ Tests: python -m pytest tests. tests/corpus/characters.json holds seeded charact
 
 Character names are randomly chosen from male_names.txt and female_names.txt. These can be edited to fit your campaign, just keep one name per line. Gender is randomly assigned (binary is assumed).
 
-Wizard and Priest spells are randomly chosen according to class restrictions from the files priest_spells.csv and wizard_spells.csv.
+Wizard and Priest spells are randomly chosen according to class restrictions from the files priest_spells.csv and wizard_spells.csv. These files list each spell's name and game statistics (level, school, sphere, range, components, duration, casting time, area of effect and saving throw); see the Player's Handbook for what each spell does. Spells named after Wizards of the Coast characters use generic names, following the 5th Edition System Reference Document (Tenser's Floating Disc is Floating Disk, Bigby's Clenched Fist is Clenched Fist).
 
 Class-specific data generation is handled through priest.py, rogue.py, warrior.py, and wizard.py. Non-weapon proficiencies are selected through nonWeaponProfs.py.
 
@@ -83,3 +83,4 @@ Race/Class Combinations:
     
   See 2E rules for other race/class restrictions
 
+License: the code is released under the MIT License (see LICENSE). This project is not affiliated with or endorsed by Wizards of the Coast. Advanced Dungeons & Dragons is a trademark of Wizards of the Coast LLC.

@@ -308,7 +308,7 @@
       "deity": "Nature",
       "major_spheres": ["Animal", "Creation", "Plant", "Sun", "Weather", "All"],
       "minor_spheres": ["Healing"],
-      "granted_power": "Create Shelter (per 4th level Wizard Spell \"Leomund's Secure Shelter\")",
+      "granted_power": "Create Shelter (per 4th level Wizard Spell \"Secure Shelter\")",
       "weapons": ["Club", "Scimitar", "Sickle"]
     },
     {

@@ -11,7 +11,7 @@ two never disagree about a number.
 | `classes.json` | Each class's group, ability requirements, alignments, experience table and racial level limits; `combinations` lists the class choices the generator offers, with armour and weapon lists |
 | `class_groups.json` | Warrior, priest, rogue and wizard hit dice, name level, THAC0, saving throws and proficiency slots |
 | `class_features.json` | Attacks per round, fighter specialist attacks, ranger stealth, thief and bard skills, backstab |
-| `spells.json` | Spell slots by level, wizard schools, priest spheres and mythoi (spell names and text stay in the CSV files) |
+| `spells.json` | Spell slots by level, wizard schools, priest spheres and mythoi (spell names and game statistics stay in the CSV files) |
 | `equipment.json` | Armour base AC and weapon lists |
 | `nonweapon_proficiencies.json` | Nonweapon proficiency groups |
 
