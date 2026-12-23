@@ -56,7 +56,22 @@ python3 swift/cross_check.py "$(swift build -c release --show-bin-path)/dd2e-rul
 ```
 
 `dd2e-rules` is a small command-line tool that prints characters as JSON lines
-(`--rules rules --seed 1000 --count 5 --level 9 --race Elf --class Fighter/Mage`).
+(`--rules rules --seed 1000 --count 5 --level 9 --race Elf --class Fighter/Mage`),
+or their share codes with `--output code`; `--code-file FILE` rebuilds every code in a
+file. The cross-check also has Swift write the same share codes as Python and rebuild
+the same characters from Python's codes.
+
+### Share codes
+
+`ShareCode.encode(request, rules:)` turns a request into a short code such as
+`2E-04CV-8TMJ-45GM-HB4S-M8`, and `ShareCode.decode(text, rules:)` reads it back from a
+code or from a whole pasted message. The format is byte for byte the one in
+`share_codes.py`, described at the top of `ShareCode.swift`: a version, a 16-bit
+fingerprint of the rules files and name lists, the level, the seed, 16-bit ids for
+the race, class and a listed name, the locked scores and a check byte, in Crockford
+base32. A code from other rules still decodes, with `rulesMatch` false, since the
+same seed may then roll a different character. `tests/corpus/share_codes.json` holds
+codes both test suites check, including broken ones and the error each must give.
 
 `.github/workflows/swift.yml` runs the tests and the cross-check on Linux, and the
 tests, an iOS build and a build of the iPhone app on macOS.
@@ -66,8 +81,11 @@ tests, an iOS build and a build of the iPhone app on macOS.
 `RollerKit` is what the iPhone app's screens show and do, kept out of SwiftUI so it
 builds and is tested on Linux: `RollOptions` and `RollChoices` (party size, level,
 race and class pickers), `PartyRoller` and `PartyMember` (rolling a party, field
-locks, re-rolling one character), and `CharacterSheet` (every line of the detail
-screen as text). The app itself is in `ios/`.
+locks, re-rolling one character), `CharacterSheet` (every line of the detail
+screen as text), `SheetPDF` (the printable sheet, laid out and written as PDF bytes
+in plain Swift with the standard Helvetica fonts), and `SavedCharacterState`,
+`PartyRoller.rebuild(code:)` and `ShareText` (what the roster saves and how a shared
+code comes back). The app itself is in `ios/`.
 
 ## Keeping the engines in step
 

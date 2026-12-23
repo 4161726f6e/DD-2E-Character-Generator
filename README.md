@@ -4,7 +4,7 @@ Dependency: ReportLab is required for PDF printing.
 
 2E_character_generator.py is a Python script which creates a playable D&D Second Edition character. Character creation rules are based off of the D&D 2E Player's Handbook.
 
-Usage: python 2E_character_generator.py -c <class> -r <race> -l <level> -n <number> -o <output> -s <seed>
+Usage: python 2E_character_generator.py -c <class> -r <race> -l <level> -n <number> -o <output> -s <seed> -k <share code>
        -o pdf: Print to PDF (default)    con: Print to console    json: Print JSON
 
 Calling 2E_character_generator.py with no arguments will generate 1 random level 1 character.
@@ -17,15 +17,18 @@ Additionally, you can specify how many characters to create with -n and specify 
 Every character has a seed, printed on the console and added to the PDF file name. Run with -s <seed> to roll the same character again; with -n, the seeds count up from the one you give.
   Example: 2E_character_generator.py -o con -s 1234 -l 5
 
+The console output also gives each character a share code, such as 2E-04CV-8TMJ-45GM-HB4S-M8. It holds the whole request (seed, level, the race and class asked for, and any locks), so -k <code> or the iPhone app rebuilds the identical character from it. share_codes.py reads and writes the codes; the Swift package writes the same ones. A code made with different rules files or name lists still works, with a note that the character may differ.
+  Example: 2E_character_generator.py -o con -k 2E-04CV-8TMJ-45GM-HB4S-M8
+
 Demihumans stop at their racial level limit (a level 20 dwarf fighter is level 15). Multiclass characters split their experience, so an elf Fighter/Mage at level 10 is a 9th-level fighter and a 10th-level mage.
 
 The rules tables (ability scores, races, classes, hit dice, THAC0, saving throws, spell slots and more) live in the rules/ folder as JSON, read by rules_engine.py. See rules/README.md for the format and the seeded dice.
 
-Tests: python -m pytest tests. tests/corpus/characters.json holds seeded characters with every expected value; rebuild it with python tests/make_corpus.py only when a rules change is meant to change characters.
+Tests: python -m pytest tests. tests/corpus/characters.json holds seeded characters with every expected value; rebuild it with python tests/make_corpus.py only when a rules change is meant to change characters. tests/corpus/share_codes.json holds share codes both engines must agree on; rebuild it with python tests/make_share_codes.py after any change to the rules files or name lists.
 
 Swift: the same rules run in a Swift package (Package.swift, sources in swift/), the core of a planned iPhone app. It reproduces every corpus character exactly; run swift test. See swift/README.md.
 
-iPhone app: ios/PartyRoller.xcodeproj (working name Party Roller) rolls a party of 1 to 8 characters and shows each one's full sheet, with field locks and re-rolls. Open it in Xcode 16 or later; see ios/README.md.
+iPhone app: ios/PartyRoller.xcodeproj (working name Party Roller) rolls a party of 1 to 8 characters and shows each one's full sheet, with field locks and re-rolls. Characters can be saved to a roster with notes, exported as a PDF character sheet and shared by code. Open it in Xcode 16 or later; see ios/README.md.
 
 Character names are randomly chosen from male_names.txt and female_names.txt. These can be edited to fit your campaign, just keep one name per line. Gender is randomly assigned (binary is assumed).
 

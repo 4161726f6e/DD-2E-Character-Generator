@@ -1,74 +1,53 @@
 import SwiftUI
+import SwiftData
 import RollerKit
 
-/// Week 4's character detail screen: the whole sheet, with a lock on each field
-/// that can be kept, and a button that re-rolls everything left unlocked.
+/// A rolled character: the whole sheet, with a lock on each field that can be kept,
+/// Re-roll for everything left unlocked, and a menu to save it, share its code or
+/// export the PDF sheet.
 struct CharacterDetailScreen: View {
     let model: PartyModel
     let memberID: UUID
+    @Environment(\.modelContext) private var context
+    @State private var savedMessage: String?
 
     var body: some View {
         if let member = model.member(memberID) {
-            let sheet = CharacterSheet(member.character)
             List {
                 Section {
-                    Text(sheet.subtitle).foregroundStyle(.secondary)
+                    Text(CharacterSheet(member.character).subtitle).foregroundStyle(.secondary)
                     if let message = model.errorMessage { Text(message).foregroundStyle(.red) }
+                    if let savedMessage { Label(savedMessage, systemImage: "checkmark.circle").foregroundStyle(.green) }
                 }
-                ForEach(sheet.sections) { section in
-                    Section {
-                        ForEach(section.rows) { row in
-                            SheetRowView(row: row, locked: row.lock.map { member.isLocked($0) } ?? false) {
-                                if let field = row.lock { model.toggleLock(field, on: memberID) }
-                            }
-                        }
-                    } header: {
-                        Text(section.title)
-                    } footer: {
-                        if let footer = section.footer { Text(footer) }
-                    }
-                }
+                CharacterSheetSections(member: member) { model.toggleLock($0, on: memberID) }
                 Section {
+                    if let code = model.shareCode(member) {
+                        LabeledContent("Share code", value: code).font(.footnote).textSelection(.enabled)
+                    }
                     Text("Seed \(String(member.character.seed))").font(.footnote).foregroundStyle(.secondary)
                 }
             }
-            .navigationTitle(sheet.title)
+            .navigationTitle(member.character.name)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button("Re-roll") { model.reroll(memberID) }
-                        .disabled(model.isRolling)
+                    Button("Re-roll") {
+                        savedMessage = nil
+                        model.reroll(memberID)
+                    }
+                    .disabled(model.isRolling)
+                }
+                ToolbarItem(placement: .secondaryAction) {
+                    CharacterShareMenu(model: model, member: member) { save(member) }
                 }
             }
         } else {
             ContentUnavailableView("No character", systemImage: "person.crop.circle.badge.questionmark")
         }
     }
-}
 
-private struct SheetRowView: View {
-    let row: SheetRow
-    let locked: Bool
-    let toggle: () -> Void
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(row.label).font(.subheadline).foregroundStyle(.secondary)
-                Text(row.value)
-                if let detail = row.detail {
-                    Text(detail).font(.caption).foregroundStyle(.secondary)
-                }
-            }
-            .accessibilityElement(children: .combine)
-            Spacer()
-            if row.lock != nil {
-                Button(action: toggle) {
-                    Image(systemName: locked ? "lock.fill" : "lock.open")
-                        .foregroundStyle(locked ? Color.accentColor : Color.secondary)
-                }
-                .buttonStyle(.borderless)
-                .accessibilityLabel(locked ? "Unlock \(row.label)" : "Lock \(row.label)")
-            }
-        }
+    private func save(_ member: PartyMember) {
+        guard let state = model.savedState(member) else { return }
+        context.insert(SavedCharacter(state))
+        savedMessage = "Saved \(member.character.name) to the roster."
     }
 }

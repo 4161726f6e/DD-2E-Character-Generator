@@ -20,6 +20,7 @@ from priest import *
 from rogue import *
 from nonWeaponProfs import *
 import rules_engine
+import share_codes
 from rules_engine import RulesError
 
 charRace = list(rules_engine.RACE_DATA['order'])
@@ -1114,7 +1115,7 @@ def poisonNote(char):
 #--------------------------------------
 # Print one character to the console
 #--------------------------------------
-def printConsole(char):
+def printConsole(char, code=None):
     my_class = char['class']
     scores = scoreList(char)
     my_st = savesList(char)
@@ -1151,10 +1152,12 @@ def printConsole(char):
     printClassData(char)
 
     print('\nSeed: ' + str(char['seed']) + '  (roll this character again with -s ' + str(char['seed']) + ')')
+    if code:
+        print('Share code: ' + code + '  (the iPhone app or -k ' + code + ' rebuilds this character)')
     print('=======================================\n\n')
 
 def usage():
-    print('2E_character_generator.py -c <class> -r <race> -l <level> -n <number> -o <pdf, con or json> -s <seed>')
+    print('2E_character_generator.py -c <class> -r <race> -l <level> -n <number> -o <pdf, con or json> -s <seed> -k <share code>')
 
 #######################################
 #######################################
@@ -1166,9 +1169,10 @@ def main(argv):
     lRequest = 1
     output = 'pdf'
     seed = None
+    code = None
 
     try:
-        opts, args = getopt.getopt(argv,"hc:r:l:n:o:s:")
+        opts, args = getopt.getopt(argv,"hc:r:l:n:o:s:k:")
     except getopt.GetoptError:
         usage()
         sys.exit(2)
@@ -1177,6 +1181,7 @@ def main(argv):
             usage()
             print('\n\t-o pdf: Print to PDF (default)    con: Print to console    json: Print JSON')
             print('\t-s seed: Roll the same characters again; with -n, the seeds count up from it')
+            print('\t-k code: Rebuild the character a share code names (from the console output or the iPhone app)')
             print('\n\tClasses are ' + ', '.join(charClass))
             print('\n\tRaces are ' + ', '.join(charRace))
             print('\n\tAllowed classes for each race are listed in rules/races.json')
@@ -1201,6 +1206,8 @@ def main(argv):
             except ValueError:
                 print(arg + ' is not a valid seed. Seeds are whole numbers.')
                 sys.exit()
+        if opt == '-k':
+            code = arg
         if opt == '-o':
             output = arg
             if arg not in ('pdf', 'con', 'json'):
@@ -1212,10 +1219,24 @@ def main(argv):
         print('Character level can only be 1-20')
         sys.exit()
 
+    names = rules_engine.load_names()
+
+    # A share code holds the whole request: seed, level, race, class and locks
+    locks = None
+    if code is not None:
+        try:
+            request = share_codes.decode_share_code(code, names)
+        except RulesError as error:
+            print(str(error))
+            sys.exit(2)
+        if not request['rules_match']:
+            print('Note: this share code was made with a different version of the rules, so the character may differ.')
+        seed, lRequest, rRequest, cRequest = request['seed'], request['level'], request['race'], request['class_name']
+        locks = request['locks'] or None
+        number = 1
+
     if seed is None:
         seed = random.SystemRandom().randrange(2**32)
-
-    names = rules_engine.load_names()
     characters = []
 
     # Generate requested number of characters
@@ -1223,7 +1244,7 @@ def main(argv):
     for x in range(0, number):
         char_seed = seed + x
         try:
-            char = rules_engine.generate_character(char_seed, lRequest, rRequest, cRequest, names)
+            char = rules_engine.generate_character(char_seed, lRequest, rRequest, cRequest, names, locks)
         except RulesError as error:
             print(str(error) + ' Run 2E_character_generator.py -h for help.')
             sys.exit()
@@ -1237,7 +1258,7 @@ def main(argv):
         elif output == 'pdf':
             printSheet(char)
         else:
-            printConsole(char)
+            printConsole(char, share_codes.encode_share_code(char_seed, lRequest, rRequest, cRequest, locks, names))
 
     if output == 'json':
         print(json.dumps(characters[0] if number == 1 else characters, indent=2))

@@ -36,6 +36,46 @@ def locked_batches(per_case):
         for level in (1, 5, 10, 20):
             yield seed, per_case * 5, level, None, None, locks; seed += per_case * 5
 
+def check_share_codes(binary, names, cases):
+    """Swift writes the same share codes as Python, and rebuilds the same characters from Python's codes."""
+    import share_codes, tempfile
+    rules = os.path.join(ROOT, 'rules')
+    checked = bad = 0
+    python_codes, wanted = [], []
+    for seed, count, level, race, cls, locks in cases:
+        cmd = [binary, '--rules', rules, '--seed', str(seed), '--count', '3', '--level', str(level), '--output', 'code']
+        if race: cmd += ['--race', race]
+        if cls: cmd += ['--class', cls]
+        for a, v in ((locks or {}).get('abilities') or {}).items():
+            cmd += ['--lock-' + a, str(v)]
+        if locks and 'gender' in locks: cmd += ['--lock-gender', locks['gender']]
+        if locks and 'name' in locks: cmd += ['--lock-name', locks['name']]
+        swift_codes = subprocess.run(cmd, check=True, capture_output=True, text=True).stdout.split()
+        for i, got in enumerate(swift_codes):
+            want = share_codes.encode_share_code(seed + i, level, race, cls, locks, names)
+            checked += 1
+            if got != want:
+                bad += 1
+                if bad <= 5:
+                    print('Share code mismatch: seed %d: Swift %s, Python %s' % (seed + i, got, want))
+            python_codes.append(want)
+            wanted.append(json.loads(json.dumps(e.generate_character(seed + i, level, race, cls, names, locks))))
+    with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
+        f.write('\n'.join(python_codes) + '\n')
+    try:
+        lines = subprocess.run([binary, '--rules', rules, '--code-file', f.name], check=True,
+                               capture_output=True, text=True).stdout.splitlines()
+    finally:
+        os.unlink(f.name)
+    assert len(lines) == len(python_codes)
+    for code, line, want in zip(python_codes, lines, wanted):
+        if json.loads(line) != want:
+            bad += 1
+            if bad <= 5:
+                print('Swift rebuilt %s differently from Python' % code)
+    print('Share codes: %d written by both engines and rebuilt by Swift: %d mismatches' % (checked, bad))
+    return bad
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('binary')
@@ -65,6 +105,8 @@ def main():
                     print('Mismatch: seed %d level %d race %s class %s, fields %s' % (
                         seed + i, level, race, cls, sorted(k for k in want if want[k] != got.get(k))))
     print('Compared %d characters: %d mismatches' % (compared, mismatches))
+    code_mismatches = check_share_codes(args.binary, names, cases)
+    mismatches += code_mismatches
     return 1 if mismatches else 0
 
 if __name__ == '__main__':

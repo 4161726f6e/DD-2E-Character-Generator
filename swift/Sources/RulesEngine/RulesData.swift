@@ -27,6 +27,9 @@ public struct RulesData: Sendable {
     /// Nonweapon proficiency groups. The engine does not roll these yet, so they are kept as raw JSON.
     public let nonweaponProficiencies: JSONValue
     public let names: Names
+    /// A 16-bit check over the rules files and name lists. Share codes carry it, so a
+    /// code made with other rules can say so (the same seed may roll differently).
+    public let fingerprint: UInt16
 
     public struct Names: Sendable {
         public let male: [String]
@@ -90,6 +93,7 @@ public struct RulesData: Sendable {
         nonweaponProficiencies = try file("nonweapon_proficiencies.json", as: JSONValue.self)
         guard !names.male.isEmpty, !names.female.isEmpty else { throw RulesError.badData("A name list is empty") }
         self.names = names
+        fingerprint = ShareCode.fingerprint(files: files, names: names)
     }
 }
 
